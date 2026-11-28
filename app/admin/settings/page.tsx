@@ -1,7 +1,6 @@
 'use client';
 
 import React, { Suspense, useEffect, useState } from 'react';
-import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Check,
@@ -23,8 +22,9 @@ import {
   X,
 } from 'lucide-react';
 import { AdminShell } from '@/components/layout/AdminShell';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
-import { MAX_ATTACHMENT_BYTES } from '@/lib/firebase';
+import { optimizeImageFile } from '@/lib/image-utils';
 import {
   addMediaAssetAdmin,
   deleteBlogPostAdmin,
@@ -386,39 +386,40 @@ function SettingsWorkspaceInner() {
     }
   }
 
-  function handleUploadMediaFile(file: File | null) {
+  async function handleUploadMediaFile(file: File | null) {
     if (!file || !user) return;
-    if (file.size > MAX_ATTACHMENT_BYTES) {
-      showToast('Media upload must be under 650 KB to fit Firestore limits.', 'error');
-      return;
-    }
     setUploadingAsset(true);
-    const reader = new FileReader();
-    reader.onload = async () => {
-      try {
-        if (typeof reader.result === 'string') {
-          await addMediaAssetAdmin(
-            {
-              name: file.name.slice(0, 160),
-              url: reader.result,
-              category: assetCategory || 'Upload',
-              mimeType: file.type || 'image/png',
-              sizeBytes: file.size,
-            },
-            {
-              uid: user.uid,
-              name: user.displayName || user.email || 'Admin',
-              email: user.email || '',
-            }
-          );
-          showToast(`Uploaded ${file.name} to Media Library.`, 'success');
-          await refreshAllModules();
+    try {
+      const optimized = await optimizeImageFile(file);
+      await addMediaAssetAdmin(
+        {
+          name: file.name.slice(0, 160),
+          url: optimized.dataUrl,
+          category: assetCategory || 'Upload',
+          mimeType: optimized.mimeType,
+          sizeBytes: optimized.sizeBytes,
+        },
+        {
+          uid: user.uid,
+          name: user.displayName || user.email || 'Admin',
+          email: user.email || '',
         }
-      } finally {
-        setUploadingAsset(false);
-      }
-    };
-    reader.readAsDataURL(file);
+      );
+      showToast(
+        `Optimized & uploaded ${file.name} (${Math.round(optimized.sizeBytes / 1024)} KB).`,
+        'success'
+      );
+      await refreshAllModules();
+    } catch (err) {
+      showToast(
+        err instanceof Error
+          ? err.message
+          : 'Media upload must fit under 580 KB after WebP optimization.',
+        'error'
+      );
+    } finally {
+      setUploadingAsset(false);
+    }
   }
 
   async function handleDeleteMedia(asset: MediaAsset) {
@@ -581,7 +582,7 @@ function SettingsWorkspaceInner() {
                   </label>
                 </div>
                 <p className="text-xs text-on-surface-variant">
-                  Approved Deep Tech Glass typography (`Space Grotesk` + `Inter`) and obsidian/violet color tokens are locked to the LakNexus design specification.
+                  Approved Deep Tech Glass typography (`Sora` headings + `Inter` body text) and obsidian/violet color tokens are locked to the LakNexus design specification.
                 </p>
               </div>
             )}
@@ -1169,18 +1170,14 @@ function SettingsWorkspaceInner() {
                   className="rounded-2xl bg-surface-container-low border border-outline-variant/25 overflow-hidden flex flex-col justify-between"
                 >
                   <div className="relative h-36 bg-surface-container">
-                    {asset.url.startsWith('data:') ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={asset.url} alt={asset.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <Image
-                        src={asset.url}
-                        alt={asset.name}
-                        fill
-                        referrerPolicy="no-referrer"
-                        className="object-cover"
-                      />
-                    )}
+                    <SmartImage
+                      src={asset.url}
+                      alt={asset.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      fallbackLabel={asset.name}
+                      className="object-cover"
+                    />
                   </div>
                   <div className="p-3.5 space-y-2 text-xs">
                     <div>

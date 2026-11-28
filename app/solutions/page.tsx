@@ -165,7 +165,7 @@ export default function SolutionsPage() {
                   <p className="font-code text-[11px] uppercase tracking-wider text-outline">
                     {spec.label}
                   </p>
-                  <p className="font-display text-3xl font-bold text-primary">{spec.val}</p>
+                  <p className="text-3xl font-bold text-primary">{spec.val}</p>
                   <p className="text-xs text-on-surface-variant">{spec.sub}</p>
                 </div>
               ))}
@@ -528,7 +528,7 @@ export default function SolutionsPage() {
                   className="rounded-2xl bg-surface-container border border-outline-variant/25 p-6 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-2xl font-bold text-primary">{st.num}</span>
+                    <span className="text-2xl font-bold text-primary">{st.num}</span>
                     <span className="font-code text-[10px] uppercase text-outline">{st.tag}</span>
                   </div>
                   <h3 className="font-display text-lg font-semibold text-on-surface">{st.title}</h3>

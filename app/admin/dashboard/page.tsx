@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   Activity,
@@ -18,6 +17,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AdminShell } from '@/components/layout/AdminShell';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
 import {
   listActivityLogsAdmin,
@@ -188,7 +188,7 @@ export default function AdminDashboardPage() {
               <span className="font-code uppercase">Total Projects</span>
               <FolderKanban className="w-4 h-4 text-primary" />
             </div>
-            <p className="font-display text-4xl font-bold text-on-surface">
+            <p className="text-4xl font-bold text-on-surface">
               {String(projects.length).padStart(2, '0')}
             </p>
             <p className="text-xs text-on-surface-variant">
@@ -201,7 +201,7 @@ export default function AdminDashboardPage() {
               <span className="font-code uppercase">Active Services</span>
               <Layers className="w-4 h-4 text-primary" />
             </div>
-            <p className="font-display text-4xl font-bold text-on-surface">
+            <p className="text-4xl font-bold text-on-surface">
               {String(activeServicesCount).padStart(2, '0')}
             </p>
             <p className="text-xs text-on-surface-variant">
@@ -215,7 +215,7 @@ export default function AdminDashboardPage() {
               <Inbox className="w-4 h-4 text-primary" />
             </div>
             <div className="flex items-baseline gap-2.5">
-              <p className="font-display text-4xl font-bold text-on-surface">
+              <p className="text-4xl font-bold text-on-surface">
                 {String(unreadEnquiries).padStart(2, '0')}
               </p>
               {highPriorityUnread > 0 && (
@@ -234,7 +234,7 @@ export default function AdminDashboardPage() {
               <span className="font-code uppercase">Edge Node Telemetry</span>
               <ServerOff className="w-4 h-4 text-outline" />
             </div>
-            <p className="font-display text-xl font-bold text-on-surface-variant">Unavailable</p>
+            <p className="text-xl font-bold text-on-surface-variant">Unavailable</p>
             <p className="text-xs text-outline leading-relaxed">
               No external infrastructure monitoring source connected to this console.
             </p>
@@ -383,11 +383,12 @@ export default function AdminDashboardPage() {
                     href="/admin/projects"
                     className="group relative h-36 rounded-xl overflow-hidden border border-outline-variant/25 bg-surface-container"
                   >
-                    <Image
+                    <SmartImage
                       src={proj.imageUrl || STITCH_IMAGES.deliverable1}
                       alt={proj.title}
                       fill
-                      referrerPolicy="no-referrer"
+                      sizes="(max-width: 640px) 100vw, 280px"
+                      fallbackLabel={proj.title}
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent" />

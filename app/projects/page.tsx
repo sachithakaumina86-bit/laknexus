@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -13,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PublicHeader } from '@/components/layout/PublicHeader';
 import { PublicFooter } from '@/components/layout/PublicFooter';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
 import { getDraftCmsPage, getPublishedCmsPage, listPublishedProjects } from '@/lib/firestore-data';
 import { DEFAULT_CMS_PAGES, DEFAULT_PROJECTS, STITCH_IMAGES } from '@/lib/seed-data';
@@ -120,7 +120,7 @@ export default function ProjectsPage() {
                   <p className="font-code text-[11px] uppercase tracking-wider text-outline">
                     {stat.label}
                   </p>
-                  <p className="font-display text-3xl font-bold text-primary mt-1">{stat.val}</p>
+                  <p className="text-3xl font-bold text-primary mt-1">{stat.val}</p>
                 </div>
               ))}
             </div>
@@ -192,11 +192,13 @@ export default function ProjectsPage() {
                   >
                     <div>
                       <div className="relative h-52 bg-surface-container">
-                        <Image
+                        <SmartImage
                           src={proj.imageUrl || STITCH_IMAGES.projNovaCommerce}
                           alt={proj.title}
                           fill
-                          referrerPolicy="no-referrer"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          priority={idx < 3}
+                          fallbackLabel={proj.title}
                           className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
                         />
                         <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-surface-container-lowest/85 backdrop-blur-md font-code text-[11px] text-primary border border-outline-variant/30">
@@ -313,11 +315,13 @@ export default function ProjectsPage() {
             </div>
             <div className="p-6 space-y-5 overflow-y-auto">
               <div className="relative h-52 rounded-xl overflow-hidden bg-surface-container border border-outline-variant/25">
-                <Image
+                <SmartImage
                   src={inspectProject.imageUrl || STITCH_IMAGES.projNovaCommerce}
                   alt={inspectProject.title}
                   fill
-                  referrerPolicy="no-referrer"
+                  sizes="(max-width: 768px) 100vw, 640px"
+                  priority
+                  fallbackLabel={inspectProject.title}
                   className="object-cover"
                 />
               </div>

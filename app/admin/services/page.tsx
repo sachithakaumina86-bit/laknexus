@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
 import {
   CheckCircle2,
   Edit3,
@@ -14,13 +13,14 @@ import {
   X,
 } from 'lucide-react';
 import { AdminShell } from '@/components/layout/AdminShell';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
-import { MAX_ATTACHMENT_BYTES } from '@/lib/firebase';
 import {
   listAllServicesAdmin,
   removeService,
   upsertService,
 } from '@/lib/firestore-data';
+import { optimizeImageFile } from '@/lib/image-utils';
 import { serviceInputSchema } from '@/lib/schemas';
 import { STITCH_IMAGES } from '@/lib/seed-data';
 import type { ServiceOffering } from '@/lib/types';
@@ -146,20 +146,23 @@ export default function AdminServicesPage() {
     setModalOpen(true);
   }
 
-  function handleImageUpload(file: File | null) {
+  async function handleImageUpload(file: File | null) {
     if (!file) return;
-    if (file.size > MAX_ATTACHMENT_BYTES) {
-      setFormError('Uploaded image must be under 650 KB.');
-      return;
+    setFormError(null);
+    try {
+      const optimized = await optimizeImageFile(file);
+      setImageUrl(optimized.dataUrl);
+      showToast(
+        `Optimized image to WebP (${Math.round(optimized.sizeBytes / 1024)} KB).`,
+        'success'
+      );
+    } catch (err) {
+      setFormError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to optimize uploaded image. Please choose a smaller asset.'
+      );
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setImageUrl(reader.result);
-        setFormError(null);
-      }
-    };
-    reader.readAsDataURL(file);
   }
 
   async function handleSaveService(e: React.FormEvent) {
@@ -348,18 +351,13 @@ export default function AdminServicesPage() {
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-surface-container border border-outline-variant/25 shrink-0">
                         {srv.imageUrl ? (
-                          srv.imageUrl.startsWith('data:') ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={srv.imageUrl} alt={srv.title} className="w-full h-full object-cover" />
-                          ) : (
-                            <Image
-                              src={srv.imageUrl}
-                              alt={srv.title}
-                              fill
-                              referrerPolicy="no-referrer"
-                              className="object-cover"
-                            />
-                          )
+                          <SmartImage
+                            src={srv.imageUrl}
+                            alt={srv.title}
+                            fill
+                            sizes="56px"
+                            className="object-cover"
+                          />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
                             <Layers className="w-5 h-5 text-primary" />

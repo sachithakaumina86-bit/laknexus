@@ -283,7 +283,7 @@ export default function ContactPage() {
                     <p className="font-code text-[11px] uppercase tracking-wider text-outline">
                       Official Inquiry Email
                     </p>
-                    <p className="font-display font-bold text-base text-on-surface mt-0.5">
+                    <p className="font-bold text-base text-on-surface mt-0.5">
                       {siteSettings.contactEmail}
                     </p>
                     <p className="text-xs text-on-surface-variant mt-1">
@@ -324,7 +324,7 @@ export default function ContactPage() {
                     <Clock className="w-3.5 h-3.5" />
                     Consultation
                   </p>
-                  <p className="font-display font-bold text-sm text-on-surface">Mon – Fri</p>
+                  <p className="font-bold text-sm text-on-surface">Mon – Fri</p>
                   <p className="text-xs text-on-surface-variant">
                     {siteSettings.consultationHours}
                   </p>
@@ -334,7 +334,7 @@ export default function ContactPage() {
                     <Globe className="w-3.5 h-3.5" />
                     Cloud-First
                   </p>
-                  <p className="font-display font-bold text-sm text-on-surface">Global Scope</p>
+                  <p className="font-bold text-sm text-on-surface">Global Scope</p>
                   <p className="text-xs text-on-surface-variant">Remote distributed delivery</p>
                 </div>
               </div>

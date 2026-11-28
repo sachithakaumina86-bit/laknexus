@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -21,6 +20,7 @@ import {
 import { PublicHeader } from '@/components/layout/PublicHeader';
 import { PublicFooter } from '@/components/layout/PublicFooter';
 import { LnEmblem } from '@/components/brand/LnEmblem';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
 import { getDraftCmsPage, getPublishedCmsPage } from '@/lib/firestore-data';
 import { DEFAULT_CMS_PAGES, STITCH_IMAGES } from '@/lib/seed-data';
@@ -96,7 +96,7 @@ export default function AboutPage() {
                   <p className="font-code text-[11px] uppercase tracking-wider text-outline">
                     {st.label}
                   </p>
-                  <p className="font-display text-4xl font-bold text-primary">{st.value}</p>
+                  <p className="text-4xl font-bold text-primary">{st.value}</p>
                   {st.sublabel && <p className="text-xs text-on-surface-variant">{st.sublabel}</p>}
                 </div>
               ))}
@@ -109,11 +109,13 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden border border-outline-variant/30 aspect-[4/3] bg-surface-container">
-                <Image
+                <SmartImage
                   src={integrity.imageUrl || STITCH_IMAGES.aboutCore}
                   alt="LakNexus Core Architecture"
                   fill
-                  referrerPolicy="no-referrer"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  priority
+                  fallbackLabel="System Core // 01"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent" />
@@ -446,7 +448,7 @@ export default function AboutPage() {
                   key={st.step}
                   className="rounded-2xl bg-surface-container-low border border-outline-variant/25 p-6 space-y-3"
                 >
-                  <span className="font-display text-2xl font-bold text-primary">{st.step}</span>
+                  <span className="text-2xl font-bold text-primary">{st.step}</span>
                   <h3 className="font-display text-lg font-semibold text-on-surface">{st.title}</h3>
                   <p className="text-xs text-on-surface-variant leading-relaxed">{st.desc}</p>
                 </div>

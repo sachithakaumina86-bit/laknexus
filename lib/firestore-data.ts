@@ -23,6 +23,7 @@ import {
   DEFAULT_PROJECTS,
   DEFAULT_SERVICES,
   DEFAULT_SITE_SETTINGS,
+  normalizeStitchUrl,
 } from './seed-data';
 import type {
   ActivityLog,
@@ -132,12 +133,26 @@ export async function saveSiteSettings(
   }
 }
 
+function sanitizePageDoc(page: CmsPageDocument): CmsPageDocument {
+  return {
+    ...page,
+    seo: {
+      ...page.seo,
+      ogImage: normalizeStitchUrl(page.seo?.ogImage || ''),
+    },
+    sections: (page.sections || []).map((sec) => ({
+      ...sec,
+      imageUrl: sec.imageUrl ? normalizeStitchUrl(sec.imageUrl) : sec.imageUrl,
+    })),
+  };
+}
+
 export async function getPublishedCmsPage(pageId: CmsPageId): Promise<CmsPageDocument> {
   const path = `cms_pages/${pageId}`;
   try {
     const snap = await getDoc(doc(db, 'cms_pages', pageId));
     if (snap.exists()) {
-      return snap.data() as CmsPageDocument;
+      return sanitizePageDoc(snap.data() as CmsPageDocument);
     }
     return DEFAULT_CMS_PAGES[pageId];
   } catch (error) {
@@ -150,11 +165,11 @@ export async function getDraftCmsPage(pageId: CmsPageId): Promise<CmsPageDocumen
   try {
     const snap = await getDoc(doc(db, 'cms_drafts', pageId));
     if (snap.exists()) {
-      return snap.data() as CmsPageDocument;
+      return sanitizePageDoc(snap.data() as CmsPageDocument);
     }
     const liveSnap = await getDoc(doc(db, 'cms_pages', pageId));
     if (liveSnap.exists()) {
-      return { ...(liveSnap.data() as CmsPageDocument), status: 'draft' };
+      return sanitizePageDoc({ ...(liveSnap.data() as CmsPageDocument), status: 'draft' });
     }
     return { ...DEFAULT_CMS_PAGES[pageId], status: 'draft' };
   } catch (error) {
@@ -174,10 +189,10 @@ export async function listAllCmsPagesAndDrafts(): Promise<{
     const live: Record<string, CmsPageDocument> = { ...DEFAULT_CMS_PAGES };
     const drafts: Record<string, CmsPageDocument> = {};
     liveSnap.forEach((d) => {
-      live[d.id] = d.data() as CmsPageDocument;
+      live[d.id] = sanitizePageDoc(d.data() as CmsPageDocument);
     });
     draftSnap.forEach((d) => {
-      drafts[d.id] = d.data() as CmsPageDocument;
+      drafts[d.id] = sanitizePageDoc(d.data() as CmsPageDocument);
     });
     return { live, drafts };
   } catch (error) {
@@ -281,7 +296,10 @@ export async function listPublishedProjects(): Promise<PortfolioProject[]> {
   try {
     const snap = await getDocs(query(collection(db, 'projects'), where('status', '==', 'published')));
     if (snap.empty) return DEFAULT_PROJECTS;
-    const items = snap.docs.map((d) => d.data() as PortfolioProject);
+    const items = snap.docs.map((d) => {
+      const p = d.data() as PortfolioProject;
+      return { ...p, imageUrl: normalizeStitchUrl(p.imageUrl || '') };
+    });
     return items.sort((a, b) => (a.sortOrder ?? 99) - (b.sortOrder ?? 99));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -293,7 +311,10 @@ export async function listAllProjectsAdmin(): Promise<PortfolioProject[]> {
   try {
     const snap = await getDocs(collection(db, 'projects'));
     if (snap.empty) return [];
-    const items = snap.docs.map((d) => d.data() as PortfolioProject);
+    const items = snap.docs.map((d) => {
+      const p = d.data() as PortfolioProject;
+      return { ...p, imageUrl: normalizeStitchUrl(p.imageUrl || '') };
+    });
     return items.sort((a, b) => (a.sortOrder ?? 99) - (b.sortOrder ?? 99));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -396,7 +417,10 @@ export async function listActiveServices(): Promise<ServiceOffering[]> {
     const snap = await getDocs(query(collection(db, 'services'), where('isActive', '==', true)));
     if (snap.empty) return DEFAULT_SERVICES;
     return snap.docs
-      .map((d) => d.data() as ServiceOffering)
+      .map((d) => {
+        const s = d.data() as ServiceOffering;
+        return { ...s, imageUrl: normalizeStitchUrl(s.imageUrl || '') };
+      })
       .sort((a, b) => (a.sortOrder ?? 99) - (b.sortOrder ?? 99));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -409,7 +433,10 @@ export async function listAllServicesAdmin(): Promise<ServiceOffering[]> {
     const snap = await getDocs(collection(db, 'services'));
     if (snap.empty) return [];
     return snap.docs
-      .map((d) => d.data() as ServiceOffering)
+      .map((d) => {
+        const s = d.data() as ServiceOffering;
+        return { ...s, imageUrl: normalizeStitchUrl(s.imageUrl || '') };
+      })
       .sort((a, b) => (a.sortOrder ?? 99) - (b.sortOrder ?? 99));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -496,7 +523,10 @@ export async function listVisibleProducts(): Promise<ProprietaryProduct[]> {
     const snap = await getDocs(query(collection(db, 'products'), where('isVisible', '==', true)));
     if (snap.empty) return DEFAULT_PRODUCTS;
     return snap.docs
-      .map((d) => d.data() as ProprietaryProduct)
+      .map((d) => {
+        const p = d.data() as ProprietaryProduct;
+        return { ...p, imageUrl: normalizeStitchUrl(p.imageUrl || '') };
+      })
       .sort((a, b) => (a.sortOrder ?? 99) - (b.sortOrder ?? 99));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -509,7 +539,10 @@ export async function listAllProductsAdmin(): Promise<ProprietaryProduct[]> {
     const snap = await getDocs(collection(db, 'products'));
     if (snap.empty) return [];
     return snap.docs
-      .map((d) => d.data() as ProprietaryProduct)
+      .map((d) => {
+        const p = d.data() as ProprietaryProduct;
+        return { ...p, imageUrl: normalizeStitchUrl(p.imageUrl || '') };
+      })
       .sort((a, b) => (a.sortOrder ?? 99) - (b.sortOrder ?? 99));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -868,7 +901,10 @@ export async function listMediaAssetsAdmin(): Promise<MediaAsset[]> {
   const path = 'media_assets';
   try {
     const snap = await getDocs(collection(db, 'media_assets'));
-    return snap.docs.map((d) => d.data() as MediaAsset);
+    return snap.docs.map((d) => {
+      const m = d.data() as MediaAsset;
+      return { ...m, url: normalizeStitchUrl(m.url || '') };
+    });
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
   }
@@ -930,7 +966,10 @@ export async function listBlogPostsAdmin(): Promise<BlogPost[]> {
   const path = 'blog_posts';
   try {
     const snap = await getDocs(collection(db, 'blog_posts'));
-    return snap.docs.map((d) => d.data() as BlogPost);
+    return snap.docs.map((d) => {
+      const p = d.data() as BlogPost;
+      return { ...p, coverImage: normalizeStitchUrl(p.coverImage || '') };
+    });
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
   }

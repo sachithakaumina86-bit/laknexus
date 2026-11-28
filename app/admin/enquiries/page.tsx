@@ -268,7 +268,7 @@ export default function AdminEnquiriesPage() {
               className="rounded-2xl bg-surface-container-low border border-outline-variant/25 p-4"
             >
               <p className="font-code text-[11px] uppercase text-outline">{kpi.label}</p>
-              <p className="font-display text-2xl font-bold text-primary mt-1">{kpi.val}</p>
+              <p className="text-2xl font-bold text-primary mt-1">{kpi.val}</p>
             </div>
           ))}
         </div>

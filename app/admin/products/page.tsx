@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
 import {
   Boxes,
   CheckCircle2,
@@ -16,8 +15,8 @@ import {
   XCircle,
 } from 'lucide-react';
 import { AdminShell } from '@/components/layout/AdminShell';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
-import { MAX_ATTACHMENT_BYTES } from '@/lib/firebase';
 import {
   deleteSandboxRequestAdmin,
   listAllProductsAdmin,
@@ -26,6 +25,7 @@ import {
   updateSandboxRequestStatus,
   upsertProduct,
 } from '@/lib/firestore-data';
+import { optimizeImageFile } from '@/lib/image-utils';
 import { productInputSchema } from '@/lib/schemas';
 import { STITCH_IMAGES } from '@/lib/seed-data';
 import type {
@@ -161,20 +161,23 @@ export default function AdminProductsPage() {
     setModalOpen(true);
   }
 
-  function handleImageUpload(file: File | null) {
+  async function handleImageUpload(file: File | null) {
     if (!file) return;
-    if (file.size > MAX_ATTACHMENT_BYTES) {
-      setFormError('Uploaded image must be under 650 KB.');
-      return;
+    setFormError(null);
+    try {
+      const optimized = await optimizeImageFile(file);
+      setImageUrl(optimized.dataUrl);
+      showToast(
+        `Optimized asset to WebP (${Math.round(optimized.sizeBytes / 1024)} KB).`,
+        'success'
+      );
+    } catch (err) {
+      setFormError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to optimize uploaded image. Please choose a smaller asset.'
+      );
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setImageUrl(reader.result);
-        setFormError(null);
-      }
-    };
-    reader.readAsDataURL(file);
   }
 
   async function handleSaveProduct(e: React.FormEvent) {
@@ -405,22 +408,13 @@ export default function AdminProductsPage() {
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-surface-container border border-outline-variant/25 shrink-0">
                           {prod.imageUrl ? (
-                            prod.imageUrl.startsWith('data:') ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={prod.imageUrl}
-                                alt={prod.name}
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <Image
-                                src={prod.imageUrl}
-                                alt={prod.name}
-                                fill
-                                referrerPolicy="no-referrer"
-                                className="object-cover"
-                              />
-                            )
+                            <SmartImage
+                              src={prod.imageUrl}
+                              alt={prod.name}
+                              fill
+                              sizes="48px"
+                              className="object-cover"
+                            />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center">
                               <Boxes className="w-5 h-5 text-primary" />

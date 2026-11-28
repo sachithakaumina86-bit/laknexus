@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Layers } from 'lucide-react';
 import { PublicHeader } from '@/components/layout/PublicHeader';
 import { PublicFooter } from '@/components/layout/PublicFooter';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { listPublishedProjects } from '@/lib/firestore-data';
 import { DEFAULT_PROJECTS, STITCH_IMAGES } from '@/lib/seed-data';
 import type { PortfolioProject } from '@/lib/types';
@@ -85,11 +85,13 @@ export default function ProjectDetailPage() {
                 </div>
 
                 <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden border border-outline-variant/30 bg-surface-container">
-                  <Image
+                  <SmartImage
                     src={project.imageUrl || STITCH_IMAGES.projNovaCommerce}
                     alt={project.title}
                     fill
-                    referrerPolicy="no-referrer"
+                    sizes="(max-width: 1024px) 100vw, 960px"
+                    priority
+                    fallbackLabel={project.title}
                     className="object-cover"
                   />
                 </div>
@@ -102,7 +104,7 @@ export default function ProjectDetailPage() {
                         className="rounded-2xl bg-surface-container-low border border-outline-variant/25 p-5"
                       >
                         <p className="font-code text-[11px] uppercase text-outline">{m.label}</p>
-                        <p className="font-display text-xl font-bold text-primary mt-1">{m.value}</p>
+                        <p className="text-xl font-bold text-primary mt-1">{m.value}</p>
                       </div>
                     ))}
                   </div>

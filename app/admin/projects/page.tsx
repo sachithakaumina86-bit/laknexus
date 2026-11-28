@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
 import {
   Archive,
   CheckSquare,
@@ -16,13 +15,14 @@ import {
   X,
 } from 'lucide-react';
 import { AdminShell } from '@/components/layout/AdminShell';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
 import {
   listAllProjectsAdmin,
   removeProject,
   upsertProject,
 } from '@/lib/firestore-data';
-import { MAX_ATTACHMENT_BYTES } from '@/lib/firebase';
+import { optimizeImageFile } from '@/lib/image-utils';
 import { PROJECT_CATEGORIES, projectInputSchema, slugify } from '@/lib/schemas';
 import { STITCH_IMAGES } from '@/lib/seed-data';
 import type { PortfolioProject, ProjectCategory } from '@/lib/types';
@@ -161,20 +161,24 @@ export default function AdminProjectsPage() {
     setModalOpen(true);
   }
 
-  function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > MAX_ATTACHMENT_BYTES) {
-      setFormError('Image exceeds 650 KB limit. Provide an HTTPS image URL or smaller image.');
-      return;
+    setFormError(null);
+    try {
+      const optimized = await optimizeImageFile(file);
+      setImageUrl(optimized.dataUrl);
+      showToast(
+        `Optimized cover to WebP (${Math.round(optimized.sizeBytes / 1024)} KB).`,
+        'success'
+      );
+    } catch (err) {
+      setFormError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to optimize uploaded image. Please choose a smaller asset.'
+      );
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setImageUrl(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
   }
 
   async function handleSaveProject(e: React.FormEvent) {
@@ -369,7 +373,7 @@ export default function AdminProjectsPage() {
               className="rounded-2xl bg-surface-container-low border border-outline-variant/25 p-4"
             >
               <p className="font-code text-[11px] uppercase text-outline">{k.label}</p>
-              <p className="font-display text-2xl font-bold text-primary mt-1">{k.val}</p>
+              <p className="text-2xl font-bold text-primary mt-1">{k.val}</p>
             </div>
           ))}
         </div>
@@ -523,22 +527,13 @@ export default function AdminProjectsPage() {
                         <td className="px-4 py-4">
                           <div className="flex items-center gap-3">
                             <div className="relative w-12 h-10 rounded-lg overflow-hidden bg-surface-container shrink-0 border border-outline-variant/25">
-                              {proj.imageUrl?.startsWith('data:') ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
-                                  src={proj.imageUrl}
-                                  alt={proj.title}
-                                  className="w-full h-full object-cover"
-                                />
-                              ) : (
-                                <Image
-                                  src={proj.imageUrl || STITCH_IMAGES.projNovaCommerce}
-                                  alt={proj.title}
-                                  fill
-                                  referrerPolicy="no-referrer"
-                                  className="object-cover"
-                                />
-                              )}
+                              <SmartImage
+                                src={proj.imageUrl || STITCH_IMAGES.projNovaCommerce}
+                                alt={proj.title}
+                                fill
+                                sizes="48px"
+                                className="object-cover"
+                              />
                             </div>
                             <div className="min-w-0">
                               <p className="font-semibold text-on-surface flex items-center gap-1.5">

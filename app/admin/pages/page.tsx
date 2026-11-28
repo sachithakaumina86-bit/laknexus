@@ -29,17 +29,19 @@ import {
   getDraftCmsPage,
   listAllProjectsAdmin,
   listAllProductsAdmin,
+  listMediaAssetsAdmin,
   makeId,
   publishCmsPage,
   saveCmsDraft,
 } from '@/lib/firestore-data';
-import { MAX_ATTACHMENT_BYTES } from '@/lib/firebase';
+import { optimizeImageFile } from '@/lib/image-utils';
 import { DEFAULT_CMS_PAGES, DEFAULT_PRODUCTS, DEFAULT_PROJECTS, STITCH_IMAGES } from '@/lib/seed-data';
 import type {
   CmsPageDocument,
   CmsPageId,
   CmsSection,
   CmsSectionType,
+  MediaAsset,
   PortfolioProject,
   ProprietaryProduct,
 } from '@/lib/types';
@@ -164,6 +166,7 @@ export default function AdminPagesBuilderPage() {
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [projects, setProjects] = useState<PortfolioProject[]>(DEFAULT_PROJECTS);
   const [products, setProducts] = useState<ProprietaryProduct[]>(DEFAULT_PRODUCTS);
+  const [mediaAssets, setMediaAssets] = useState<MediaAsset[]>([]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -183,13 +186,15 @@ export default function AdminPagesBuilderPage() {
       getDraftCmsPage(selectedPageId),
       listAllProjectsAdmin(),
       listAllProductsAdmin(),
+      listMediaAssetsAdmin(),
     ])
-      .then(([draft, projs, prods]) => {
+      .then(([draft, projs, prods, assets]) => {
         if (!active) return;
         setPageDoc(draft);
         setSelectedSectionId(draft.sections[0]?.id || '');
         if (projs.length > 0) setProjects(projs);
         if (prods.length > 0) setProducts(prods);
+        setMediaAssets(assets);
         setHasUnsavedChanges(false);
       })
       .finally(() => {
@@ -269,21 +274,24 @@ export default function AdminPagesBuilderPage() {
     showToast(`Added "${created.label}" to page tree.`, 'success');
   }
 
-  function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file || !activeSection) return;
-    if (file.size > MAX_ATTACHMENT_BYTES) {
-      showToast('Image exceeds 650 KB limit. Use an HTTPS image URL or smaller asset.', 'error');
-      return;
+    try {
+      const optimized = await optimizeImageFile(file);
+      updateSection(activeSection.id, { imageUrl: optimized.dataUrl });
+      showToast(
+        `Optimized & applied WebP image (${Math.round(optimized.sizeBytes / 1024)} KB).`,
+        'success'
+      );
+    } catch (err) {
+      showToast(
+        err instanceof Error
+          ? err.message
+          : 'Unable to optimize uploaded image. Please choose a smaller asset.',
+        'error'
+      );
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateSection(activeSection.id, { imageUrl: reader.result });
-        showToast('Applied uploaded image to section.', 'success');
-      }
-    };
-    reader.readAsDataURL(file);
   }
 
   async function handleSaveDraft() {
@@ -850,6 +858,19 @@ export default function AdminPagesBuilderPage() {
                       >
                         Preset: System Core
                       </button>
+                      {mediaAssets.slice(0, 6).map((asset) => (
+                        <button
+                          key={asset.id}
+                          type="button"
+                          onClick={() =>
+                            updateSection(activeSection.id, { imageUrl: asset.url })
+                          }
+                          className="px-2 py-1 rounded bg-surface-container text-[10px] font-code text-outline hover:text-primary truncate max-w-[140px]"
+                          title={`Apply from Media Library: ${asset.name}`}
+                        >
+                          Media: {asset.name}
+                        </button>
+                      ))}
                     </div>
                   </div>
                 </div>

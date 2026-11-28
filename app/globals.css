@@ -67,21 +67,24 @@
   --spacing-margin-tablet: 2rem;
   --spacing-margin-mobile: 1.25rem;
 
-  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-display-mobile: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-headline-lg: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-headline-lg-mobile: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-headline-md: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-headline-sm: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-title-lg: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-code: var(--font-space-grotesk), "Space Grotesk", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-mono: var(--font-inter), "Inter", sans-serif;
 
-  --font-title-md: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-body-lg: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-body-md: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-body-sm: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-label-md: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-label-sm: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), "Sora", sans-serif;
+  --font-display-mobile: var(--font-sora), "Sora", sans-serif;
+  --font-headline-lg: var(--font-sora), "Sora", sans-serif;
+  --font-headline-lg-mobile: var(--font-sora), "Sora", sans-serif;
+  --font-headline-md: var(--font-sora), "Sora", sans-serif;
+  --font-headline-sm: var(--font-sora), "Sora", sans-serif;
+  --font-title-lg: var(--font-sora), "Sora", sans-serif;
+  --font-code: var(--font-inter), "Inter", sans-serif;
+
+  --font-title-md: var(--font-inter), "Inter", sans-serif;
+  --font-body-lg: var(--font-inter), "Inter", sans-serif;
+  --font-body-md: var(--font-inter), "Inter", sans-serif;
+  --font-body-sm: var(--font-inter), "Inter", sans-serif;
+  --font-label-md: var(--font-inter), "Inter", sans-serif;
+  --font-label-sm: var(--font-inter), "Inter", sans-serif;
 
   --text-display: 4.5rem;
   --text-display--line-height: 1.1;
@@ -154,14 +157,36 @@
   --text-code--font-weight: 500;
 }
 
+:root {
+  --font-heading: var(--font-sora), "Sora", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+}
+
 @layer base {
   html,
   body {
+    font-family: var(--font-body);
     margin: 0;
     padding: 0;
     background-color: #0c0d18;
     color: #e2e1f2;
     overscroll-behavior: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-body);
   }
 }
 

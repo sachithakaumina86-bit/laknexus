@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import {
@@ -24,6 +23,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { LnEmblem } from '@/components/brand/LnEmblem';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { STITCH_IMAGES } from '@/lib/seed-data';
 import type { CmsSection, PortfolioProject, ProprietaryProduct } from '@/lib/types';
 
@@ -108,7 +108,7 @@ export function CmsSectionRenderer({
               className="lg:col-span-7 space-y-6"
             >
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/30 text-xs">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-primary motion-safe:animate-pulse" />
                 <span className="font-code uppercase tracking-wider text-primary font-semibold">
                   {section.eyebrow || 'Next-Gen Digital Systems'}
                 </span>
@@ -129,7 +129,7 @@ export function CmsSectionRenderer({
                 )}
               </h1>
 
-              <p className="font-display text-lg sm:text-xl font-medium text-on-surface/90 max-w-2xl">
+              <p className="text-lg sm:text-xl font-medium text-on-surface/90 max-w-2xl">
                 {section.subheadline}
               </p>
 
@@ -164,7 +164,7 @@ export function CmsSectionRenderer({
                 <div className="grid grid-cols-3 gap-6 pt-6 border-t border-outline-variant/20 max-w-lg">
                   {section.stats.map((st, idx) => (
                     <div key={idx}>
-                      <p className="font-display text-2xl sm:text-3xl font-bold text-on-surface">
+                      <p className="text-2xl sm:text-3xl font-bold text-on-surface">
                         {st.value}
                       </p>
                       <p className="font-code text-[11px] uppercase tracking-wider text-outline mt-0.5">
@@ -260,11 +260,13 @@ export function CmsSectionRenderer({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden border border-outline-variant/30 bg-surface-container-low aspect-[4/3]">
-                <Image
+                <SmartImage
                   src={section.imageUrl || STITCH_IMAGES.homeEngineeringHub}
                   alt={section.headline}
                   fill
-                  referrerPolicy="no-referrer"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  priority
+                  fallbackLabel="Engineering Hub"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-transparent" />
@@ -535,11 +537,12 @@ export function CmsSectionRenderer({
                 >
                   <div>
                     <div className="relative h-48 bg-surface-container">
-                      <Image
+                      <SmartImage
                         src={proj.imageUrl || STITCH_IMAGES.projNovaCommerce}
                         alt={proj.title}
                         fill
-                        referrerPolicy="no-referrer"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        fallbackLabel={proj.title}
                         className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                       <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-surface-container-lowest/85 backdrop-blur-md text-[11px] font-code text-primary border border-outline-variant/30">

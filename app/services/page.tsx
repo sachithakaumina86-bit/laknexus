@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   Activity,
@@ -15,6 +14,7 @@ import {
 } from 'lucide-react';
 import { PublicHeader } from '@/components/layout/PublicHeader';
 import { PublicFooter } from '@/components/layout/PublicFooter';
+import { SmartImage } from '@/components/ui/SmartImage';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
 import { getDraftCmsPage, getPublishedCmsPage, listActiveServices } from '@/lib/firestore-data';
 import { DEFAULT_CMS_PAGES, DEFAULT_SERVICES, STITCH_IMAGES } from '@/lib/seed-data';
@@ -182,7 +182,7 @@ export default function ServicesPage() {
                   key={kpi.title}
                   className="rounded-2xl bg-surface-container-low border border-outline-variant/25 p-5 space-y-2"
                 >
-                  <p className="font-display text-3xl font-bold text-primary">{kpi.val}</p>
+                  <p className="text-3xl font-bold text-primary">{kpi.val}</p>
                   <p className="font-display text-sm font-semibold text-on-surface">{kpi.title}</p>
                   <p className="text-xs text-on-surface-variant leading-relaxed">{kpi.desc}</p>
                 </div>
@@ -345,11 +345,13 @@ export default function ServicesPage() {
                       </div>
                     ) : (
                       <div className="relative rounded-2xl overflow-hidden border border-outline-variant/30 aspect-[4/3] bg-surface-container">
-                        <Image
+                        <SmartImage
                           src={srv.imageUrl || STITCH_IMAGES.serviceWeb}
                           alt={srv.title}
                           fill
-                          referrerPolicy="no-referrer"
+                          sizes="(max-width: 1024px) 100vw, 42vw"
+                          priority={idx === 0}
+                          fallbackLabel={srv.title}
                           className="object-cover"
                         />
                       </div>
