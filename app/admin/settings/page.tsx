@@ -44,8 +44,12 @@ import { faqInputSchema, ID_REGEX, slugify } from '@/lib/schemas';
 import {
   OFFICIAL_CONSULTATION_HOURS,
   OFFICIAL_EMAIL,
+  OFFICIAL_FACEBOOK_URL,
+  OFFICIAL_INSTAGRAM_URL,
+  OFFICIAL_TIKTOK_URL,
   OFFICIAL_WHATSAPP_NUMBER,
   OFFICIAL_WHATSAPP_URL,
+  PRIMARY_CURRENCY,
   STITCH_IMAGES,
 } from '@/lib/seed-data';
 import type {
@@ -198,9 +202,10 @@ function SettingsWorkspaceInner() {
           whatsappNumber: settingsDraft.whatsappNumber.trim() || OFFICIAL_WHATSAPP_NUMBER,
           whatsappUrl: settingsDraft.whatsappUrl.trim() || OFFICIAL_WHATSAPP_URL,
           consultationHours: settingsDraft.consultationHours.trim() || OFFICIAL_CONSULTATION_HOURS,
-          facebookUrl: settingsDraft.facebookUrl.trim(),
-          instagramUrl: settingsDraft.instagramUrl.trim(),
-          tiktokUrl: settingsDraft.tiktokUrl.trim(),
+          primaryCurrency: PRIMARY_CURRENCY,
+          facebookUrl: settingsDraft.facebookUrl.trim() || OFFICIAL_FACEBOOK_URL,
+          instagramUrl: settingsDraft.instagramUrl.trim() || OFFICIAL_INSTAGRAM_URL,
+          tiktokUrl: settingsDraft.tiktokUrl.trim() || OFFICIAL_TIKTOK_URL,
           headerLinks: settingsDraft.headerLinks,
           footerServices: settingsDraft.footerServices,
           footerSolutions: settingsDraft.footerSolutions,
@@ -864,44 +869,47 @@ function SettingsWorkspaceInner() {
                     />
                   </label>
                   <label className="space-y-1">
-                    <span className="text-on-surface-variant">
-                      Facebook URL <span className="text-outline">(leave blank if pending)</span>
-                    </span>
+                    <span className="text-on-surface-variant">Primary Currency</span>
+                    <input
+                      type="text"
+                      readOnly
+                      value={`${settingsDraft.primaryCurrency || PRIMARY_CURRENCY} — Sri Lankan Rupee (Auto-Enforced)`}
+                      className="w-full rounded-lg bg-surface-container/70 border border-outline-variant/25 px-3 py-2 text-sm font-code text-primary cursor-default"
+                    />
+                  </label>
+                  <label className="space-y-1">
+                    <span className="text-on-surface-variant">Facebook URL</span>
                     <input
                       type="text"
                       value={settingsDraft.facebookUrl}
                       onChange={(e) =>
                         setSettingsDraft({ ...settingsDraft, facebookUrl: e.target.value })
                       }
-                      placeholder="Pending configuration (https://facebook.com/...)"
+                      placeholder={OFFICIAL_FACEBOOK_URL}
                       className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface placeholder:text-outline"
                     />
                   </label>
                   <label className="space-y-1">
-                    <span className="text-on-surface-variant">
-                      Instagram URL <span className="text-outline">(leave blank if pending)</span>
-                    </span>
+                    <span className="text-on-surface-variant">Instagram URL</span>
                     <input
                       type="text"
                       value={settingsDraft.instagramUrl}
                       onChange={(e) =>
                         setSettingsDraft({ ...settingsDraft, instagramUrl: e.target.value })
                       }
-                      placeholder="Pending configuration (https://instagram.com/...)"
+                      placeholder={OFFICIAL_INSTAGRAM_URL}
                       className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface placeholder:text-outline"
                     />
                   </label>
                   <label className="space-y-1">
-                    <span className="text-on-surface-variant">
-                      TikTok URL <span className="text-outline">(leave blank if pending)</span>
-                    </span>
+                    <span className="text-on-surface-variant">TikTok URL</span>
                     <input
                       type="text"
                       value={settingsDraft.tiktokUrl}
                       onChange={(e) =>
                         setSettingsDraft({ ...settingsDraft, tiktokUrl: e.target.value })
                       }
-                      placeholder="Pending configuration (https://tiktok.com/@...)"
+                      placeholder={OFFICIAL_TIKTOK_URL}
                       className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface placeholder:text-outline"
                     />
                   </label>

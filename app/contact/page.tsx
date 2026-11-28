@@ -43,6 +43,9 @@ import {
   DEFAULT_FAQS,
   OFFICIAL_CONSULTATION_HOURS,
   OFFICIAL_EMAIL,
+  OFFICIAL_FACEBOOK_URL,
+  OFFICIAL_INSTAGRAM_URL,
+  OFFICIAL_TIKTOK_URL,
   OFFICIAL_WHATSAPP_NUMBER,
   OFFICIAL_WHATSAPP_URL,
 } from '@/lib/seed-data';
@@ -68,7 +71,7 @@ export default function ContactPage() {
   const [phoneWhatsapp, setPhoneWhatsapp] = useState('');
   const [company, setCompany] = useState('');
   const [serviceRequired, setServiceRequired] = useState(SERVICE_OPTIONS[0]);
-  const [budgetScope, setBudgetScope] = useState<BudgetScope>('$5k – $10k');
+  const [budgetScope, setBudgetScope] = useState<BudgetScope>('LKR 1.5M – 3M');
   const [timeline, setTimeline] = useState<TimelineHorizon>('1–2 Months');
   const [projectScope, setProjectScope] = useState('');
   const [consentAccepted, setConsentAccepted] = useState(false);
@@ -364,19 +367,19 @@ export default function ContactPage() {
                     {
                       label: 'Facebook',
                       sub: 'Official page',
-                      href: siteSettings.facebookUrl,
+                      href: siteSettings.facebookUrl || OFFICIAL_FACEBOOK_URL,
                       icon: <Facebook className="w-4 h-4 text-primary shrink-0" />,
                     },
                     {
                       label: 'Instagram',
                       sub: 'Studio updates',
-                      href: siteSettings.instagramUrl,
+                      href: siteSettings.instagramUrl || OFFICIAL_INSTAGRAM_URL,
                       icon: <Instagram className="w-4 h-4 text-primary shrink-0" />,
                     },
                     {
                       label: 'TikTok',
                       sub: 'Engineering reels',
-                      href: siteSettings.tiktokUrl,
+                      href: siteSettings.tiktokUrl || OFFICIAL_TIKTOK_URL,
                       icon: <Music2 className="w-4 h-4 text-primary shrink-0" />,
                     },
                   ].map((ch) => {
@@ -571,7 +574,7 @@ export default function ContactPage() {
                       <div className="space-y-2">
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-medium text-on-surface-variant">
-                            Project Budget Scope (USD)
+                            Project Budget Scope ({siteSettings.primaryCurrency || 'LKR'})
                           </span>
                           <span className="text-outline">Select target tier</span>
                         </div>

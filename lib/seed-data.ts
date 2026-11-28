@@ -72,10 +72,14 @@ export function normalizeStitchUrl(url: string): string {
   return CORRUPTED_STITCH_URLS[url] ?? url;
 }
 
+export const PRIMARY_CURRENCY = 'LKR' as const;
 export const OFFICIAL_EMAIL = 'laknexus@gmail.com';
 export const OFFICIAL_CONSULTATION_HOURS = '24 Hours a Day • Mon – Sun';
 export const OFFICIAL_WHATSAPP_NUMBER = '0716992185';
 export const OFFICIAL_WHATSAPP_URL = 'https://wa.me/94716992185';
+export const OFFICIAL_FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61590227141219';
+export const OFFICIAL_INSTAGRAM_URL = 'https://www.instagram.com/laknexus/';
+export const OFFICIAL_TIKTOK_URL = 'https://www.tiktok.com/@laknexus?is_from_webapp=1&sender_device=pc';
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   id: 'public',
@@ -86,9 +90,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   whatsappNumber: OFFICIAL_WHATSAPP_NUMBER,
   whatsappUrl: OFFICIAL_WHATSAPP_URL,
   consultationHours: OFFICIAL_CONSULTATION_HOURS,
-  facebookUrl: '',
-  instagramUrl: '',
-  tiktokUrl: '',
+  primaryCurrency: PRIMARY_CURRENCY,
+  facebookUrl: OFFICIAL_FACEBOOK_URL,
+  instagramUrl: OFFICIAL_INSTAGRAM_URL,
+  tiktokUrl: OFFICIAL_TIKTOK_URL,
   headerLinks: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },

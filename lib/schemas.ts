@@ -13,8 +13,41 @@ export const ALLOWED_ATTACHMENT_MIMES = [
   'image/webp',
 ] as const;
 
-export const BUDGET_SCOPES = ['$3k – $5k', '$5k – $10k', '$10k – $25k', '$25k+'] as const;
+export const PRIMARY_CURRENCY = 'LKR' as const;
+export const BUDGET_SCOPES = [
+  'LKR 900k – 1.5M',
+  'LKR 1.5M – 3M',
+  'LKR 3M – 7.5M',
+  'LKR 7.5M+',
+] as const;
 export const TIMELINE_HORIZONS = ['Immediately', '1–2 Months', '3–6 Months', 'Flexible'] as const;
+
+export const LEGACY_USD_TO_LKR_BUDGET_MAP: Record<string, (typeof BUDGET_SCOPES)[number]> = {
+  '$3k – $5k': 'LKR 900k – 1.5M',
+  '$5k – $10k': 'LKR 1.5M – 3M',
+  '$10k – $25k': 'LKR 3M – 7.5M',
+  '$25k+': 'LKR 7.5M+',
+};
+
+export function normalizePrimaryCurrency(value: unknown): typeof PRIMARY_CURRENCY {
+  if (typeof value === 'string' && value.trim().toUpperCase() === 'LKR') {
+    return PRIMARY_CURRENCY;
+  }
+  return PRIMARY_CURRENCY;
+}
+
+export function normalizeBudgetScope(value: unknown): (typeof BUDGET_SCOPES)[number] {
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if ((BUDGET_SCOPES as readonly string[]).includes(trimmed)) {
+      return trimmed as (typeof BUDGET_SCOPES)[number];
+    }
+    if (trimmed in LEGACY_USD_TO_LKR_BUDGET_MAP) {
+      return LEGACY_USD_TO_LKR_BUDGET_MAP[trimmed];
+    }
+  }
+  return 'LKR 1.5M – 3M';
+}
 
 export const PROJECT_CATEGORIES = [
   'Web Applications',

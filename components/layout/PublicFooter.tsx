@@ -5,7 +5,13 @@ import Link from 'next/link';
 import { Facebook, Instagram, MessageCircle, Music2 } from 'lucide-react';
 import { LnEmblem } from '@/components/brand/LnEmblem';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
-import { OFFICIAL_WHATSAPP_NUMBER, OFFICIAL_WHATSAPP_URL } from '@/lib/seed-data';
+import {
+  OFFICIAL_FACEBOOK_URL,
+  OFFICIAL_INSTAGRAM_URL,
+  OFFICIAL_TIKTOK_URL,
+  OFFICIAL_WHATSAPP_NUMBER,
+  OFFICIAL_WHATSAPP_URL,
+} from '@/lib/seed-data';
 
 function hasConfiguredSocialUrl(url: string | undefined): url is string {
   return Boolean(url && /^https?:\/\//i.test(url.trim()));
@@ -19,17 +25,17 @@ export function PublicFooter() {
   const socialChannels = [
     {
       label: 'Facebook',
-      href: siteSettings.facebookUrl,
+      href: siteSettings.facebookUrl || OFFICIAL_FACEBOOK_URL,
       icon: <Facebook className="w-4 h-4" />,
     },
     {
       label: 'Instagram',
-      href: siteSettings.instagramUrl,
+      href: siteSettings.instagramUrl || OFFICIAL_INSTAGRAM_URL,
       icon: <Instagram className="w-4 h-4" />,
     },
     {
       label: 'TikTok',
-      href: siteSettings.tiktokUrl,
+      href: siteSettings.tiktokUrl || OFFICIAL_TIKTOK_URL,
       icon: <Music2 className="w-4 h-4" />,
     },
   ];

@@ -234,7 +234,7 @@ service cloud.firestore {
         isStrLen(data.phoneWhatsapp, 0, 40) &&
         isStrLen(data.company, 0, 160) &&
         isStrLen(data.serviceRequired, 2, 120) &&
-        data.budgetScope in ['$3k – $5k', '$5k – $10k', '$10k – $25k', '$25k+'] &&
+        data.budgetScope in ['LKR 900k – 1.5M', 'LKR 1.5M – 3M', 'LKR 3M – 7.5M', 'LKR 7.5M+', '$3k – $5k', '$5k – $10k', '$10k – $25k', '$25k+'] &&
         data.timeline in ['Immediately', '1–2 Months', '3–6 Months', 'Flexible'] &&
         isStrLen(data.projectScope, 10, 6000) &&
         isStrLen(data.attachmentId, 0, 128) &&
@@ -314,14 +314,14 @@ service cloud.firestore {
     function isValidSiteSettings(data) {
       return data.keys().hasAll([
           'id', 'brandName', 'tagline', 'contactEmail', 'solutionsEmail',
-          'whatsappNumber', 'whatsappUrl', 'consultationHours', 'facebookUrl',
-          'instagramUrl', 'tiktokUrl', 'headerLinks',
+          'whatsappNumber', 'whatsappUrl', 'consultationHours', 'primaryCurrency',
+          'facebookUrl', 'instagramUrl', 'tiktokUrl', 'headerLinks',
           'footerServices', 'footerSolutions', 'seoDefaults', 'updatedBy', 'updatedAt'
         ]) &&
         data.keys().hasOnly([
           'id', 'brandName', 'tagline', 'contactEmail', 'solutionsEmail',
-          'whatsappNumber', 'whatsappUrl', 'consultationHours', 'facebookUrl',
-          'instagramUrl', 'tiktokUrl', 'headerLinks',
+          'whatsappNumber', 'whatsappUrl', 'consultationHours', 'primaryCurrency',
+          'facebookUrl', 'instagramUrl', 'tiktokUrl', 'headerLinks',
           'footerServices', 'footerSolutions', 'seoDefaults', 'updatedBy', 'updatedAt'
         ]) &&
         isValidId(data.id) &&
@@ -332,6 +332,7 @@ service cloud.firestore {
         isStrLen(data.whatsappNumber, 0, 40) &&
         isStrLen(data.whatsappUrl, 0, 300) &&
         isStrLen(data.consultationHours, 0, 120) &&
+        data.primaryCurrency == 'LKR' &&
         isStrLen(data.facebookUrl, 0, 300) &&
         isStrLen(data.instagramUrl, 0, 300) &&
         isStrLen(data.tiktokUrl, 0, 300) &&
@@ -567,6 +568,7 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if isValidId(enquiryId) &&
         isValidEnquiry(incoming()) &&
+        incoming().budgetScope in ['LKR 900k – 1.5M', 'LKR 1.5M – 3M', 'LKR 3M – 7.5M', 'LKR 7.5M+'] &&
         incoming().id == enquiryId &&
         incoming().consentAccepted == true &&
         incoming().status == 'new' &&
@@ -663,10 +665,10 @@ service cloud.firestore {
         incoming().updatedAt == request.time &&
         incoming().diff(existing()).affectedKeys().hasOnly([
           'brandName', 'tagline', 'contactEmail', 'solutionsEmail',
-          'whatsappNumber', 'whatsappUrl', 'consultationHours', 'facebookUrl',
-          'instagramUrl', 'tiktokUrl', 'githubUrl', 'linkedinUrl', 'twitterUrl',
-          'discordUrl', 'headerLinks', 'footerServices', 'footerSolutions',
-          'seoDefaults', 'updatedBy', 'updatedAt'
+          'whatsappNumber', 'whatsappUrl', 'consultationHours', 'primaryCurrency',
+          'facebookUrl', 'instagramUrl', 'tiktokUrl', 'githubUrl', 'linkedinUrl',
+          'twitterUrl', 'discordUrl', 'headerLinks', 'footerServices',
+          'footerSolutions', 'seoDefaults', 'updatedBy', 'updatedAt'
         ]);
       allow delete: if false;
     }

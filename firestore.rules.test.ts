@@ -34,7 +34,7 @@ export const DIRTY_DOZEN_CASES = [
       phoneWhatsapp: '0716992185',
       company: 'Evil Corp',
       serviceRequired: 'Web Engineering',
-      budgetScope: '$5k – $10k',
+      budgetScope: 'LKR 1.5M – 3M',
       timeline: '1–2 Months',
       projectScope: 'Injecting unauthorized ghost field isApproved.',
       attachmentId: '',

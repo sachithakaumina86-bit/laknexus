@@ -177,7 +177,11 @@ export interface ProprietaryProduct {
   updatedAt?: unknown;
 }
 
-export type BudgetScope = '$3k – $5k' | '$5k – $10k' | '$10k – $25k' | '$25k+';
+export type BudgetScope =
+  | 'LKR 900k – 1.5M'
+  | 'LKR 1.5M – 3M'
+  | 'LKR 3M – 7.5M'
+  | 'LKR 7.5M+';
 export type TimelineHorizon = 'Immediately' | '1–2 Months' | '3–6 Months' | 'Flexible';
 export type EnquiryStatus = 'new' | 'in_review' | 'converted' | 'archived';
 export type EnquiryPriority = 'low' | 'medium' | 'high' | 'critical';
@@ -259,6 +263,7 @@ export interface SiteSettings {
   whatsappNumber: string;
   whatsappUrl: string;
   consultationHours: string;
+  primaryCurrency: 'LKR';
   facebookUrl: string;
   instagramUrl: string;
   tiktokUrl: string;

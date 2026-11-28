@@ -25,10 +25,15 @@ import {
   DEFAULT_SITE_SETTINGS,
   OFFICIAL_CONSULTATION_HOURS,
   OFFICIAL_EMAIL,
+  OFFICIAL_FACEBOOK_URL,
+  OFFICIAL_INSTAGRAM_URL,
+  OFFICIAL_TIKTOK_URL,
   OFFICIAL_WHATSAPP_NUMBER,
   OFFICIAL_WHATSAPP_URL,
+  PRIMARY_CURRENCY,
   normalizeStitchUrl,
 } from './seed-data';
+import { normalizeBudgetScope, normalizePrimaryCurrency } from './schemas';
 import type {
   ActivityLog,
   AdminRegistryEntry,
@@ -139,9 +144,19 @@ export function normalizeSiteSettings(raw: unknown): SiteSettings {
     consultationHours: isLegacyConsultationHours(rawConsultationHours)
       ? OFFICIAL_CONSULTATION_HOURS
       : rawConsultationHours,
-    facebookUrl: typeof rec.facebookUrl === 'string' ? rec.facebookUrl.trim() : '',
-    instagramUrl: typeof rec.instagramUrl === 'string' ? rec.instagramUrl.trim() : '',
-    tiktokUrl: typeof rec.tiktokUrl === 'string' ? rec.tiktokUrl.trim() : '',
+    primaryCurrency: normalizePrimaryCurrency(rec.primaryCurrency),
+    facebookUrl:
+      typeof rec.facebookUrl === 'string' && rec.facebookUrl.trim()
+        ? rec.facebookUrl.trim()
+        : OFFICIAL_FACEBOOK_URL,
+    instagramUrl:
+      typeof rec.instagramUrl === 'string' && rec.instagramUrl.trim()
+        ? rec.instagramUrl.trim()
+        : OFFICIAL_INSTAGRAM_URL,
+    tiktokUrl:
+      typeof rec.tiktokUrl === 'string' && rec.tiktokUrl.trim()
+        ? rec.tiktokUrl.trim()
+        : OFFICIAL_TIKTOK_URL,
     headerLinks: Array.isArray(rec.headerLinks) ? (rec.headerLinks as SiteSettings['headerLinks']) : DEFAULT_SITE_SETTINGS.headerLinks,
     footerServices: Array.isArray(rec.footerServices) ? (rec.footerServices as SiteSettings['footerServices']) : DEFAULT_SITE_SETTINGS.footerServices,
     footerSolutions: Array.isArray(rec.footerSolutions) ? (rec.footerSolutions as SiteSettings['footerSolutions']) : DEFAULT_SITE_SETTINGS.footerSolutions,
@@ -182,9 +197,10 @@ export async function saveSiteSettings(
       whatsappNumber: settings.whatsappNumber.trim() || OFFICIAL_WHATSAPP_NUMBER,
       whatsappUrl: settings.whatsappUrl.trim() || OFFICIAL_WHATSAPP_URL,
       consultationHours: settings.consultationHours.trim() || OFFICIAL_CONSULTATION_HOURS,
-      facebookUrl: settings.facebookUrl.trim(),
-      instagramUrl: settings.instagramUrl.trim(),
-      tiktokUrl: settings.tiktokUrl.trim(),
+      primaryCurrency: PRIMARY_CURRENCY,
+      facebookUrl: settings.facebookUrl.trim() || OFFICIAL_FACEBOOK_URL,
+      instagramUrl: settings.instagramUrl.trim() || OFFICIAL_INSTAGRAM_URL,
+      tiktokUrl: settings.tiktokUrl.trim() || OFFICIAL_TIKTOK_URL,
       headerLinks: settings.headerLinks,
       footerServices: settings.footerServices,
       footerSolutions: settings.footerSolutions,
@@ -731,7 +747,7 @@ export async function submitPublicEnquiry(params: {
     const batch = writeBatch(db);
     const enqRef = doc(db, 'enquiries', enquiryId);
     const priority: EnquiryPriority =
-      params.enquiry.budgetScope === '$25k+' || params.enquiry.timeline === 'Immediately'
+      params.enquiry.budgetScope === 'LKR 7.5M+' || params.enquiry.timeline === 'Immediately'
         ? 'high'
         : 'medium';
 
@@ -805,7 +821,13 @@ export async function listEnquiriesAdmin(): Promise<EnquiryRecord[]> {
   const path = 'enquiries';
   try {
     const snap = await getDocs(query(collection(db, 'enquiries'), orderBy('createdAt', 'desc')));
-    return snap.docs.map((d) => d.data() as EnquiryRecord);
+    return snap.docs.map((d) => {
+      const data = d.data() as EnquiryRecord;
+      return {
+        ...data,
+        budgetScope: normalizeBudgetScope(data.budgetScope),
+      };
+    });
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
   }
@@ -1350,7 +1372,11 @@ export async function ensureInitialCmsSeed(actor: {
         isLegacyWhatsappValue(existingData.whatsappUrl) ||
         isLegacyEmailValue(existingData.contactEmail) ||
         isLegacyEmailValue(existingData.solutionsEmail) ||
-        isLegacyConsultationHours(existingData.consultationHours);
+        isLegacyConsultationHours(existingData.consultationHours) ||
+        !(typeof existingData.facebookUrl === 'string' && existingData.facebookUrl.trim()) ||
+        !(typeof existingData.instagramUrl === 'string' && existingData.instagramUrl.trim()) ||
+        !(typeof existingData.tiktokUrl === 'string' && existingData.tiktokUrl.trim()) ||
+        existingData.primaryCurrency !== PRIMARY_CURRENCY;
       if (hasLegacyFields) {
         const normalized = normalizeSiteSettings(existingData);
         batch.set(doc(db, 'site_settings', 'public'), {

@@ -143,7 +143,7 @@
         "phoneWhatsapp": { "type": "string", "maxLength": 40 },
         "company": { "type": "string", "maxLength": 160 },
         "serviceRequired": { "type": "string", "minLength": 2, "maxLength": 120 },
-        "budgetScope": { "type": "string", "enum": ["$3k – $5k", "$5k – $10k", "$10k – $25k", "$25k+"] },
+        "budgetScope": { "type": "string", "enum": ["LKR 900k – 1.5M", "LKR 1.5M – 3M", "LKR 3M – 7.5M", "LKR 7.5M+"] },
         "timeline": { "type": "string", "enum": ["Immediately", "1–2 Months", "3–6 Months", "Flexible"] },
         "projectScope": { "type": "string", "minLength": 10, "maxLength": 6000 },
         "attachmentId": { "type": "string", "maxLength": 128 },
@@ -233,6 +233,7 @@
         "whatsappNumber": { "type": "string", "maxLength": 40 },
         "whatsappUrl": { "type": "string", "maxLength": 300 },
         "consultationHours": { "type": "string", "maxLength": 120 },
+        "primaryCurrency": { "type": "string", "enum": ["LKR"] },
         "facebookUrl": { "type": "string", "maxLength": 300 },
         "instagramUrl": { "type": "string", "maxLength": 300 },
         "tiktokUrl": { "type": "string", "maxLength": 300 },
@@ -243,7 +244,7 @@
         "updatedBy": { "type": "string", "maxLength": 128 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["id", "brandName", "tagline", "contactEmail", "solutionsEmail", "whatsappNumber", "whatsappUrl", "consultationHours", "facebookUrl", "instagramUrl", "tiktokUrl", "headerLinks", "footerServices", "footerSolutions", "seoDefaults", "updatedBy", "updatedAt"]
+      "required": ["id", "brandName", "tagline", "contactEmail", "solutionsEmail", "whatsappNumber", "whatsappUrl", "consultationHours", "primaryCurrency", "facebookUrl", "instagramUrl", "tiktokUrl", "headerLinks", "footerServices", "footerSolutions", "seoDefaults", "updatedBy", "updatedAt"]
     },
     "ActivityLog": {
       "title": "ActivityLog",
