@@ -17,7 +17,7 @@ import { PublicFooter } from '@/components/layout/PublicFooter';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { useFirebase } from '@/components/providers/FirebaseProvider';
 import { getDraftCmsPage, getPublishedCmsPage, listActiveServices } from '@/lib/firestore-data';
-import { DEFAULT_CMS_PAGES, DEFAULT_SERVICES, STITCH_IMAGES } from '@/lib/seed-data';
+import { DEFAULT_CMS_PAGES, DEFAULT_SERVICES, OFFICIAL_EMAIL, STITCH_IMAGES } from '@/lib/seed-data';
 import type { CmsPageDocument, ServiceOffering } from '@/lib/types';
 
 const SERVICE_FILTERS = [
@@ -522,11 +522,11 @@ export default function ServicesPage() {
                   <span>{cta.primaryCtaLabel || 'Initiate Project Inquiry'}</span>
                 </Link>
                 <a
-                  href={`mailto:${siteSettings.solutionsEmail || 'solutions@laknexus.com'}`}
+                  href={`mailto:${siteSettings.solutionsEmail || OFFICIAL_EMAIL}`}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/40 text-sm font-medium text-on-surface hover:border-primary/50"
                 >
                   <Cpu className="w-4 h-4 text-primary" />
-                  <span>{siteSettings.solutionsEmail || 'solutions@laknexus.com'}</span>
+                  <span>{siteSettings.solutionsEmail || OFFICIAL_EMAIL}</span>
                 </a>
               </div>
             </div>

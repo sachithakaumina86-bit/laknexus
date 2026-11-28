@@ -41,7 +41,13 @@ import {
   upsertFaqAdmin,
 } from '@/lib/firestore-data';
 import { faqInputSchema, ID_REGEX, slugify } from '@/lib/schemas';
-import { OFFICIAL_WHATSAPP_NUMBER, OFFICIAL_WHATSAPP_URL, STITCH_IMAGES } from '@/lib/seed-data';
+import {
+  OFFICIAL_CONSULTATION_HOURS,
+  OFFICIAL_EMAIL,
+  OFFICIAL_WHATSAPP_NUMBER,
+  OFFICIAL_WHATSAPP_URL,
+  STITCH_IMAGES,
+} from '@/lib/seed-data';
 import type {
   AdminRegistryEntry,
   BlogPost,
@@ -187,11 +193,11 @@ function SettingsWorkspaceInner() {
         {
           brandName: settingsDraft.brandName.trim() || 'LakNexus',
           tagline: settingsDraft.tagline.trim(),
-          contactEmail: settingsDraft.contactEmail.trim(),
-          solutionsEmail: settingsDraft.solutionsEmail.trim(),
+          contactEmail: settingsDraft.contactEmail.trim() || OFFICIAL_EMAIL,
+          solutionsEmail: settingsDraft.solutionsEmail.trim() || OFFICIAL_EMAIL,
           whatsappNumber: settingsDraft.whatsappNumber.trim() || OFFICIAL_WHATSAPP_NUMBER,
           whatsappUrl: settingsDraft.whatsappUrl.trim() || OFFICIAL_WHATSAPP_URL,
-          consultationHours: settingsDraft.consultationHours.trim(),
+          consultationHours: settingsDraft.consultationHours.trim() || OFFICIAL_CONSULTATION_HOURS,
           facebookUrl: settingsDraft.facebookUrl.trim(),
           instagramUrl: settingsDraft.instagramUrl.trim(),
           tiktokUrl: settingsDraft.tiktokUrl.trim(),
@@ -792,7 +798,7 @@ function SettingsWorkspaceInner() {
             {activeTab === 'system' && (
               <div className="space-y-5 text-xs">
                 <h2 className="font-display text-lg font-bold">
-                  Verified Contact Endpoints &amp; Developer Social Feeds
+                  Verified Contact Endpoints &amp; Social Channels
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <label className="space-y-1">
@@ -804,6 +810,7 @@ function SettingsWorkspaceInner() {
                       onChange={(e) =>
                         setSettingsDraft({ ...settingsDraft, contactEmail: e.target.value })
                       }
+                      placeholder={OFFICIAL_EMAIL}
                       className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm text-on-surface"
                     />
                   </label>
@@ -816,6 +823,7 @@ function SettingsWorkspaceInner() {
                       onChange={(e) =>
                         setSettingsDraft({ ...settingsDraft, solutionsEmail: e.target.value })
                       }
+                      placeholder={OFFICIAL_EMAIL}
                       className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm text-on-surface"
                     />
                   </label>
@@ -851,6 +859,7 @@ function SettingsWorkspaceInner() {
                       onChange={(e) =>
                         setSettingsDraft({ ...settingsDraft, consultationHours: e.target.value })
                       }
+                      placeholder={OFFICIAL_CONSULTATION_HOURS}
                       className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm text-on-surface"
                     />
                   </label>
@@ -1000,7 +1009,7 @@ function SettingsWorkspaceInner() {
                   required
                   value={newAdminEmail}
                   onChange={(e) => setNewAdminEmail(e.target.value)}
-                  placeholder="engineer@laknexus.com"
+                  placeholder={OFFICIAL_EMAIL}
                   className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-xs text-on-surface"
                 />
               </label>

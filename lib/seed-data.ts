@@ -72,6 +72,8 @@ export function normalizeStitchUrl(url: string): string {
   return CORRUPTED_STITCH_URLS[url] ?? url;
 }
 
+export const OFFICIAL_EMAIL = 'laknexus@gmail.com';
+export const OFFICIAL_CONSULTATION_HOURS = '24 Hours a Day • Mon – Sun';
 export const OFFICIAL_WHATSAPP_NUMBER = '0716992185';
 export const OFFICIAL_WHATSAPP_URL = 'https://wa.me/94716992185';
 
@@ -79,11 +81,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   id: 'public',
   brandName: 'LakNexus',
   tagline: 'Transforming ideas and business challenges into powerful digital software systems.',
-  contactEmail: 'contact@laknexus.com',
-  solutionsEmail: 'solutions@laknexus.com',
+  contactEmail: OFFICIAL_EMAIL,
+  solutionsEmail: OFFICIAL_EMAIL,
   whatsappNumber: OFFICIAL_WHATSAPP_NUMBER,
   whatsappUrl: OFFICIAL_WHATSAPP_URL,
-  consultationHours: 'Mon – Fri • 9:00 AM – 6:00 PM UTC',
+  consultationHours: OFFICIAL_CONSULTATION_HOURS,
   facebookUrl: '',
   instagramUrl: '',
   tiktokUrl: '',

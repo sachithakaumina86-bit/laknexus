@@ -23,6 +23,8 @@ import {
   DEFAULT_PROJECTS,
   DEFAULT_SERVICES,
   DEFAULT_SITE_SETTINGS,
+  OFFICIAL_CONSULTATION_HOURS,
+  OFFICIAL_EMAIL,
   OFFICIAL_WHATSAPP_NUMBER,
   OFFICIAL_WHATSAPP_URL,
   normalizeStitchUrl,
@@ -99,20 +101,44 @@ function isLegacyWhatsappValue(value: unknown): boolean {
   );
 }
 
+function isLegacyEmailValue(value: unknown): boolean {
+  if (typeof value !== 'string') return true;
+  const lower = value.trim().toLowerCase();
+  if (!lower) return true;
+  return lower === 'contact@laknexus.com' || lower === 'solutions@laknexus.com';
+}
+
+function isLegacyConsultationHours(value: unknown): boolean {
+  if (typeof value !== 'string') return true;
+  const lower = value.trim().toLowerCase();
+  if (!lower) return true;
+  return (
+    lower.includes('mon – fri') ||
+    lower.includes('mon - fri') ||
+    lower.includes('9:00 am') ||
+    lower.includes('6:00 pm')
+  );
+}
+
 export function normalizeSiteSettings(raw: unknown): SiteSettings {
   const rec = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const rawWhatsappNumber = typeof rec.whatsappNumber === 'string' ? rec.whatsappNumber.trim() : '';
   const rawWhatsappUrl = typeof rec.whatsappUrl === 'string' ? rec.whatsappUrl.trim() : '';
+  const rawContactEmail = typeof rec.contactEmail === 'string' ? rec.contactEmail.trim() : '';
+  const rawSolutionsEmail = typeof rec.solutionsEmail === 'string' ? rec.solutionsEmail.trim() : '';
+  const rawConsultationHours = typeof rec.consultationHours === 'string' ? rec.consultationHours.trim() : '';
 
   return {
     id: typeof rec.id === 'string' && rec.id ? rec.id : 'public',
     brandName: typeof rec.brandName === 'string' && rec.brandName ? rec.brandName : DEFAULT_SITE_SETTINGS.brandName,
     tagline: typeof rec.tagline === 'string' ? rec.tagline : DEFAULT_SITE_SETTINGS.tagline,
-    contactEmail: typeof rec.contactEmail === 'string' && rec.contactEmail ? rec.contactEmail : DEFAULT_SITE_SETTINGS.contactEmail,
-    solutionsEmail: typeof rec.solutionsEmail === 'string' && rec.solutionsEmail ? rec.solutionsEmail : DEFAULT_SITE_SETTINGS.solutionsEmail,
+    contactEmail: isLegacyEmailValue(rawContactEmail) ? OFFICIAL_EMAIL : rawContactEmail,
+    solutionsEmail: isLegacyEmailValue(rawSolutionsEmail) ? OFFICIAL_EMAIL : rawSolutionsEmail,
     whatsappNumber: isLegacyWhatsappValue(rawWhatsappNumber) ? OFFICIAL_WHATSAPP_NUMBER : rawWhatsappNumber,
     whatsappUrl: isLegacyWhatsappValue(rawWhatsappUrl) ? OFFICIAL_WHATSAPP_URL : rawWhatsappUrl,
-    consultationHours: typeof rec.consultationHours === 'string' ? rec.consultationHours : DEFAULT_SITE_SETTINGS.consultationHours,
+    consultationHours: isLegacyConsultationHours(rawConsultationHours)
+      ? OFFICIAL_CONSULTATION_HOURS
+      : rawConsultationHours,
     facebookUrl: typeof rec.facebookUrl === 'string' ? rec.facebookUrl.trim() : '',
     instagramUrl: typeof rec.instagramUrl === 'string' ? rec.instagramUrl.trim() : '',
     tiktokUrl: typeof rec.tiktokUrl === 'string' ? rec.tiktokUrl.trim() : '',
@@ -151,11 +177,11 @@ export async function saveSiteSettings(
       id: 'public',
       brandName: settings.brandName,
       tagline: settings.tagline,
-      contactEmail: settings.contactEmail,
-      solutionsEmail: settings.solutionsEmail,
+      contactEmail: settings.contactEmail.trim() || OFFICIAL_EMAIL,
+      solutionsEmail: settings.solutionsEmail.trim() || OFFICIAL_EMAIL,
       whatsappNumber: settings.whatsappNumber.trim() || OFFICIAL_WHATSAPP_NUMBER,
       whatsappUrl: settings.whatsappUrl.trim() || OFFICIAL_WHATSAPP_URL,
-      consultationHours: settings.consultationHours,
+      consultationHours: settings.consultationHours.trim() || OFFICIAL_CONSULTATION_HOURS,
       facebookUrl: settings.facebookUrl.trim(),
       instagramUrl: settings.instagramUrl.trim(),
       tiktokUrl: settings.tiktokUrl.trim(),
@@ -1321,7 +1347,10 @@ export async function ensureInitialCmsSeed(actor: {
         'twitterUrl' in existingData ||
         'discordUrl' in existingData ||
         isLegacyWhatsappValue(existingData.whatsappNumber) ||
-        isLegacyWhatsappValue(existingData.whatsappUrl);
+        isLegacyWhatsappValue(existingData.whatsappUrl) ||
+        isLegacyEmailValue(existingData.contactEmail) ||
+        isLegacyEmailValue(existingData.solutionsEmail) ||
+        isLegacyConsultationHours(existingData.consultationHours);
       if (hasLegacyFields) {
         const normalized = normalizeSiteSettings(existingData);
         batch.set(doc(db, 'site_settings', 'public'), {

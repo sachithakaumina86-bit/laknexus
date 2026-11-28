@@ -41,6 +41,8 @@ import {
 import {
   DEFAULT_CMS_PAGES,
   DEFAULT_FAQS,
+  OFFICIAL_CONSULTATION_HOURS,
+  OFFICIAL_EMAIL,
   OFFICIAL_WHATSAPP_NUMBER,
   OFFICIAL_WHATSAPP_URL,
 } from '@/lib/seed-data';
@@ -278,7 +280,7 @@ export default function ContactPage() {
               </div>
 
               <a
-                href={`mailto:${siteSettings.contactEmail}`}
+                href={`mailto:${siteSettings.contactEmail || OFFICIAL_EMAIL}`}
                 className="block rounded-2xl bg-surface-container-low hover:border-primary/50 border border-outline-variant/25 p-5 transition-colors"
               >
                 <div className="flex items-start gap-4">
@@ -290,7 +292,7 @@ export default function ContactPage() {
                       Official Inquiry Email
                     </p>
                     <p className="font-bold text-base text-on-surface mt-0.5">
-                      {siteSettings.contactEmail}
+                      {siteSettings.contactEmail || OFFICIAL_EMAIL}
                     </p>
                     <p className="text-xs text-on-surface-variant mt-1">
                       Verified Solutions Router • Direct engineering review
@@ -335,9 +337,9 @@ export default function ContactPage() {
                     <Clock className="w-3.5 h-3.5" />
                     Consultation
                   </p>
-                  <p className="font-bold text-sm text-on-surface">Mon – Fri</p>
+                  <p className="font-bold text-sm text-on-surface">Monday – Sunday</p>
                   <p className="text-xs text-on-surface-variant">
-                    {siteSettings.consultationHours}
+                    {siteSettings.consultationHours || OFFICIAL_CONSULTATION_HOURS}
                   </p>
                 </div>
                 <div className="rounded-2xl bg-surface-container-low border border-outline-variant/25 p-5 space-y-1">

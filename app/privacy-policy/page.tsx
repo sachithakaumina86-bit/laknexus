@@ -26,7 +26,11 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               To request deletion or modification of an enquiry record submitted through this
-              website, contact our engineering desk at contact@laknexus.com.
+              website, contact our engineering desk at{' '}
+              <a href="mailto:laknexus@gmail.com" className="text-primary hover:underline">
+                laknexus@gmail.com
+              </a>
+              .
             </p>
           </div>
         </div>
