@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary": "#f1afff", "inverse-primary": "#7428ec", "on-surface-variant": "#ccc3d8", "on-primary-fixed": "#25005a", "on-primary-container": "#e4d5ff", "surface-tint": "#d2bbff", "error-container": "#93000a", "primary-fixed": "#eaddff", "on-surface": "#e2e1f2", "on-error": "#690005", "error": "#ffb4ab", "surface": "#11121e", "on-secondary": "#490081", "secondary-container": "#8504e3", "tertiary-fixed-dim": "#f1afff", "surface-container-lowest": "#0c0d18", "tertiary-fixed": "#fbd7ff", "outline-variant": "#4a4456", "secondary-fixed-dim": "#ddb8ff", "on-primary-fixed-variant": "#5a00c6", "surface-dim": "#11121e", "surface-container-high": "#282935", "primary-fixed-dim": "#d2bbff", "surface-container-low": "#1a1b26", "surface-variant": "#333440", "primary-container": "#762bee", "on-secondary-fixed": "#2c0051", "secondary-fixed": "#f0dbff", "outline": "#958da1", "on-secondary-fixed-variant": "#6800b4", "surface-container": "#1e1f2b", "tertiary-container": "#a000cb", "on-background": "#e2e1f2", "surface-bright": "#373845", "inverse-on-surface": "#2f2f3c", "background": "#11121e", "surface-container-highest": "#333440", "on-tertiary-container": "#f9ceff", "on-tertiary-fixed-variant": "#770098", "on-primary": "#3e008e", "on-tertiary-fixed": "#330043", "secondary": "#ddb8ff", "inverse-surface": "#e2e1f2", "on-secondary-container": "#e7caff", "on-tertiary": "#54006c", "primary": "#d2bbff", "on-error-container": "#ffdad6" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "margin": "3rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter": "1.5rem", "gutter-mobile": "1rem", "space-lg": "1.5rem", "margin-mobile": "1.25rem", "space-xl": "2.5rem", "space-2xl": "4rem", "margin-tablet": "2rem", "gutter-tablet": "1.25rem" }, "fontFamily": { "label-sm": ["Inter"], "code": ["Space Grotesk"], "body-lg": ["Inter"], "label-md": ["Inter"], "headline-lg-mobile": ["Space Grotesk"], "headline-md": ["Space Grotesk"], "body-md": ["Inter"], "display": ["Space Grotesk"], "title-lg": ["Space Grotesk"], "body-sm": ["Inter"], "headline-lg": ["Space Grotesk"], "display-mobile": ["Space Grotesk"], "headline-sm": ["Space Grotesk"], "title-md": ["Inter"] }, "fontSize": { "label-sm": ["0.75rem", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }], "code": ["0.875rem", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500" }], "body-lg": ["1.125rem", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }], "label-md": ["0.875rem", { "lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500" }], "headline-lg-mobile": ["2.25rem", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-md": ["2.25rem", { "lineHeight": "1.25", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-md": ["1rem", { "lineHeight": "1.55", "letterSpacing": "0em", "fontWeight": "400" }], "display": ["4.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }], "title-lg": ["1.25rem", { "lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "600" }], "body-sm": ["0.875rem", { "lineHeight": "1.5", "letterSpacing": "0.005em", "fontWeight": "400" }], "headline-lg": ["3.25rem", { "lineHeight": "1.15", "letterSpacing": "-0.03em", "fontWeight": "600" }], "display-mobile": ["2.75rem", { "lineHeight": "1.15", "letterSpacing": "-0.03em", "fontWeight": "700" }], "headline-sm": ["1.5rem", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }], "title-md": ["1.125rem", { "lineHeight": "1.45", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface min-h-screen relative selection:bg-primary-container selection:text-on-primary-container"><div class="fixed inset-0 pointer-events-none z-0 overflow-hidden"><div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-[radial-gradient(circle_at_center,rgba(118,43,238,0.18)_0%,transparent_70%)] blur-[50px]"></div><div class="absolute top-1/3 -right-40 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(160,0,203,0.1)_0%,transparent_70%)] blur-[60px]"></div></div><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-primary/15 shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><img alt="LakNexus Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDp8k0DznxZ5gXpK-l4N-cAuRy8tw4W1churhiUSFQdnmDIvAn0x8BogkLDadbAAyuOqCn6579ZV5m-VyqMLR1uxrdvwFtpEZGHD-6K8i4yDps_H920PW2iFSN7eS899qsuAGGkssrJZLkh7jA-5ykZW6rC_Axh1Qvao744Ivd7nhCTaKMRhVyuj3v3bEYzOQKcqDuAkLipCU46YJL5iJMlnbcfe-AEgg4jq5EgVJcb"/><span class="font-title-lg text-title-lg tracking-tight text-on-surface">LakNexus</span></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-bold"><a aria-current="page" class="transition-colors text-primary font-bold" data-path="home" href="#">Home</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="services" href="#">Services</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="solutions" href="#">Solutions</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="projects" href="#">Projects</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><a class="relative inline-flex items-center justify-center h-11 px-space-lg rounded-lg font-label-md text-label-md text-on-primary bg-gradient-to-r from-primary-container to-secondary-container hover:brightness-110 shadow-[0_0_20px_rgba(118,43,238,0.4)] transition-all" data-path="contact" href="#">Let's Talk</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative z-10 w-full pt-20"><div class="flex flex-col w-full">
+<!-- 1. CINEMATIC HERO SECTION -->
+<section class="relative w-full overflow-hidden px-margin-mobile md:px-margin-tablet lg:px-margin py-space-xl lg:py-space-2xl">
+<!-- Ambient Luminous Glow Mesh -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] bg-primary-container/20 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="absolute top-1/4 right-10 w-[420px] h-[420px] bg-tertiary-container/15 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Left Content Column -->
+<div class="lg:col-span-7 flex flex-col gap-space-md z-10">
+<!-- Floating Pill Badge -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container border border-outline-variant/30 w-fit backdrop-blur-md shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_currentColor]"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Next-Gen Digital Systems</span>
+<span class="text-outline-variant text-label-sm">|</span>
+<span class="font-code text-code text-on-surface-variant">v2.5 Architecture</span>
+</div>
+<h1 class="font-display text-display lg:text-[4.75rem] text-on-surface font-bold tracking-tight uppercase leading-[1.05]">
+          BUILDING THE <span class="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">DIGITAL FUTURE.</span>
+</h1>
+<p class="font-headline-sm text-headline-sm text-secondary font-medium tracking-tight">
+          Where Ideas Become Powerful Digital Solutions.
+        </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+          From professional enterprise websites to intelligent cloud platforms, LakNexus transforms complex operational challenges into engineered software ecosystems.
+        </p>
+<!-- CTA Action Cluster -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-sm">
+<a class="relative inline-flex items-center justify-center gap-space-xs h-[48px] px-space-xl rounded-lg font-label-md text-label-md text-on-primary bg-gradient-to-r from-primary-container via-secondary-container to-tertiary-container hover:brightness-110 shadow-[0_0_24px_rgba(118,43,238,0.45)] transition-all" href="#">
+<span>Start Your Project</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-space-xs h-[48px] px-space-lg rounded-lg font-label-md text-label-md text-on-surface bg-surface-container/60 hover:bg-surface-container-high/80 border border-outline-variant/30 backdrop-blur-lg transition-all" href="#projects-showcase">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<span>Explore Our Work</span>
+</a>
+</div>
+<!-- Metric micro-badges -->
+<div class="grid grid-cols-3 gap-space-md pt-space-lg max-w-lg">
+<div class="flex flex-col">
+<span class="font-display text-headline-md text-on-surface font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">99.99%</span>
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase mt-1">Uptime SLA</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display text-headline-md text-on-surface font-bold bg-gradient-to-r from-secondary to-tertiary bg-clip-text text-transparent">&lt;45ms</span>
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase mt-1">Global Latency</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display text-headline-md text-on-surface font-bold bg-gradient-to-r from-primary via-tertiary to-on-surface bg-clip-text text-transparent">100%</span>
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase mt-1">Clean Code</span>
+</div>
+</div>
+</div>
+<!-- Right Visual Hero Composition: Geometric Faceted Emblem & Glassmorphism Deck -->
+<div class="lg:col-span-5 relative flex items-center justify-center min-h-[460px] lg:min-h-[540px]">
+<!-- Ambient central glow -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-[340px] h-[340px] rounded-full bg-gradient-to-tr from-secondary-container to-primary-container opacity-40 blur-[80px]"></div>
+</div>
+<!-- Main 3D LN Monogram Emblem Visual Card -->
+<div class="relative w-full max-w-[420px] rounded-2xl bg-surface-container-low/70 border border-outline-variant/30 backdrop-blur-xl p-space-lg shadow-[0_24px_50px_rgba(0,0,0,0.7)] flex flex-col items-center">
+<!-- Top Monogram Display Chamber -->
+<div class="relative w-full h-64 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/20 flex items-center justify-center overflow-hidden">
+<!-- Subtle Grid Background -->
+<div class="absolute inset-0 opacity-15 bg-[radial-gradient(#d2bbff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+<!-- Faceted Geometric Emblem SVG matching Inspiration -->
+<div class="relative w-44 h-44 drop-shadow-[0_0_35px_rgba(160,0,203,0.55)]">
+<svg class="w-full h-full transform hover:scale-105 transition-transform duration-500" fill="none" viewbox="0 0 200 200">
+<defs>
+<lineargradient id="lnFacet1" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#ab47bc"></stop>
+<stop offset="50%" stop-color="#762bee"></stop>
+<stop offset="100%" stop-color="#3e008e"></stop>
+</lineargradient>
+<lineargradient id="lnFacet2" x1="100%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#f1afff"></stop>
+<stop offset="60%" stop-color="#8504e3"></stop>
+<stop offset="100%" stop-color="#25005a"></stop>
+</lineargradient>
+<lineargradient id="lnFacet3" x1="0%" x2="100%" y1="50%" y2="50%">
+<stop offset="0%" stop-color="#d2bbff"></stop>
+<stop offset="100%" stop-color="#5a00c6"></stop>
+</lineargradient>
+</defs>
+<!-- Outer L shape faceted -->
+<path d="M 30,30 L 60,30 L 60,140 L 115,140 L 115,170 L 30,170 Z" fill="url(#lnFacet1)"></path>
+<path d="M 30,30 L 45,45 L 45,155 L 30,170 Z" fill="url(#lnFacet2)" opacity="0.65"></path>
+<path d="M 30,170 L 45,155 L 100,155 L 115,170 Z" fill="url(#lnFacet3)" opacity="0.8"></path>
+<!-- Intersecting N shape faceted -->
+<path d="M 70,30 L 98,30 L 140,115 L 140,30 L 170,30 L 170,170 L 142,170 L 100,85 L 100,125 L 70,125 Z" fill="url(#lnFacet2)"></path>
+<!-- Bevel highlights on diagonal slice -->
+<path d="M 70,30 L 85,45 L 140,155 L 142,170 L 100,85 Z" fill="url(#lnFacet1)" opacity="0.9"></path>
+<path d="M 140,30 L 155,45 L 155,155 L 140,140 Z" fill="url(#lnFacet3)" opacity="0.45"></path>
+</svg>
+</div>
+<!-- Scanning overlay line -->
+<div class="absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-60 animate-pulse"></div>
+<div class="absolute bottom-2 left-3 flex items-center gap-1.5 font-code text-[11px] text-primary">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#00FFA3]"></span>
+              SYS.KERNEL // ACTIVE
+            </div>
+<div class="absolute top-2 right-3 font-code text-[10px] text-outline">
+              ARCH::HEX_64
+            </div>
+</div>
+<!-- Bottom Telemetry strip -->
+<div class="w-full mt-space-md grid grid-cols-2 gap-space-sm font-code text-body-sm">
+<div class="p-space-xs rounded bg-surface-container border border-outline-variant/20 flex flex-col">
+<span class="text-outline text-[11px]">ARCHITECTURE</span>
+<span class="text-on-surface font-semibold text-[13px]">Distributed Cloud</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container border border-outline-variant/20 flex flex-col">
+<span class="text-outline text-[11px]">SECURITY ENGINE</span>
+<span class="text-secondary font-semibold text-[13px]">Zero-Trust Crypt</span>
+</div>
+</div>
+</div>
+<!-- Floating Glass Code Widget Top-Left -->
+<div class="absolute -top-4 -left-6 hidden sm:flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-high/90 border border-primary/30 backdrop-blur-xl shadow-xl z-20">
+<div class="w-8 h-8 rounded-lg bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code text-[12px] text-on-surface font-bold">deploy(cluster.auto)</span>
+<span class="font-label-sm text-[10px] text-[#00FFA3]">STATUS: 200 READY</span>
+</div>
+</div>
+<!-- Floating Metric Widget Bottom-Right -->
+<div class="absolute -bottom-6 -right-4 hidden sm:flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-high/90 border border-secondary/30 backdrop-blur-xl shadow-xl z-20">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-[13px] text-on-surface font-semibold">100% Reliable Core</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Fault-tolerant Microservices</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. TRUST & CAPABILITY STRIP -->
+<section class="w-full bg-surface-container-low border-y border-outline-variant/20 py-space-md">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-space-md items-center text-center">
+<div class="flex items-center justify-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container/60 transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px]">web</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Web Architecture</span>
+</div>
+<div class="flex items-center justify-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container/60 transition-colors">
+<span class="material-symbols-outlined text-secondary text-[20px]">code_blocks</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Custom Software</span>
+</div>
+<div class="flex items-center justify-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container/60 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[20px]">cloud_sync</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Web Applications</span>
+</div>
+<div class="flex items-center justify-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container/60 transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px]">phone_android</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Mobile Ecosystem</span>
+</div>
+<div class="flex items-center justify-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container/60 transition-colors">
+<span class="material-symbols-outlined text-secondary text-[20px]">account_tree</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Business Systems</span>
+</div>
+<div class="flex items-center justify-center gap-space-xs p-space-xs rounded-lg hover:bg-surface-container/60 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[20px]">psychology</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Digital Innovation</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. ABOUT LAKNEXUS PREVIEW SECTION -->
+<section class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl relative">
+<div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Image showcase column -->
+<div class="lg:col-span-5 relative order-2 lg:order-1">
+<div class="relative rounded-2xl overflow-hidden border border-outline-variant/30 bg-surface-container shadow-2xl">
+<img class="w-full h-[380px] object-cover" data-alt="High-tech modern software engineering laboratory workspace featuring holographic server architecture, purple ambient LED light strips, dual monitors with complex React code and system telemetry charts, cinematic photorealistic studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnW63yUvL0aDSlbzNKgaS_rOWS6SKOdF2TFlSVnn3VLG5p3-GPox8HfMX2FHLVCBwX5WstlV0QjsLHOHVYGsXaYALW1FF-wZmidh_DUv8OOFOk2piIFCNC5ryqa8emHMFxRxrLTdOSkYrlYgs4Bklsk3lBez2oJgmYk2ep1XddI8K9LNqesTzwWr68PfbcVuMZQvvcwLMrcuWmPPDsw8za1uefiudRHJOMnFOQ2jY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 p-space-md rounded-xl bg-surface-container-low/80 backdrop-blur-md border border-outline-variant/20 flex items-center justify-between">
+<div>
+<p class="font-title-md text-title-md text-on-surface font-bold">Engineering Hub</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Continuous integration &amp; delivery</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Description column -->
+<div class="lg:col-span-7 flex flex-col gap-space-md order-1 lg:order-2">
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container border border-outline-variant/30 w-fit">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">ABOUT LAKNEXUS</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+          Technology Built Around Your Vision.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          LakNexus is a premier technology and software development firm focused on building agile digital products, enterprise software systems, and innovative business solutions designed for lasting technological leverage.
+        </p>
+<!-- 5 Highlights Bento Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-[24px]">task_alt</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold mt-1">Practical Solving</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Real solutions to friction points.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-secondary text-[24px]">developer_mode</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold mt-1">Modern Stack</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Cloud-native enterprise tools.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[24px]">trending_up</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold mt-1">Business-Driven</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Engineered to drive revenue.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-[24px]">tune</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold mt-1">Flexible Scale</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Modular components that evolve.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-primary/40 transition-colors sm:col-span-2 md:col-span-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">format_image_left</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold mt-1">Long-term Value</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Maintainable architectures built with zero technical debt shortcuts.</p>
+</div>
+</div>
+<div class="pt-space-xs">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-primary hover:text-secondary transition-colors group" href="#">
+<span class="font-semibold">Discover the LakNexus Philosophy</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. CORE SERVICES SECTION (6 Interactive Cards) -->
+<section class="w-full bg-surface-container-lowest py-space-2xl px-margin-mobile md:px-margin-tablet lg:px-margin border-t border-outline-variant/15">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-xl">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs max-w-xl">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest">CAPABILITIES &amp; EXPERTISE</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+            Tailored Engineering for Modern Enterprise.
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Every solution is architected with purpose, balancing clean design aesthetics with hardened enterprise stability.
+        </p>
+</div>
+<!-- 6 Premium Service Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="group relative rounded-2xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-primary/50 backdrop-blur-md p-space-lg flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(118,43,238,0.2)]">
+<div class="flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[24px]">language</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">Web Design &amp; Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              High-impact business portals, conversion-focused landing experiences, and e-commerce platforms engineered for instantaneous loading speeds.
+            </p>
+<ul class="flex flex-wrap gap-1.5 pt-2">
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Next.js</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Tailwind CSS</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Headless CMS</li>
+</ul>
+</div>
+<div class="pt-space-md">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-primary group-hover:text-secondary" href="#">
+<span>Explore Capability</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative rounded-2xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-secondary/50 backdrop-blur-md p-space-lg flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(133,4,227,0.2)]">
+<div class="flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/20 border border-secondary/30 flex items-center justify-center text-secondary group-hover:bg-secondary-container group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined text-[24px]">developer_board</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-secondary transition-colors">Custom Software Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Bespoke internal platforms, custom ERP modules, inventory management systems, and specialized business logic pipelines.
+            </p>
+<ul class="flex flex-wrap gap-1.5 pt-2">
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Node.js</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Go Microservices</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">PostgreSQL</li>
+</ul>
+</div>
+<div class="pt-space-md">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-secondary group-hover:text-primary" href="#">
+<span>Explore Capability</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative rounded-2xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-tertiary/50 backdrop-blur-md p-space-lg flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(241,175,255,0.15)]">
+<div class="flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 border border-tertiary/30 flex items-center justify-center text-tertiary group-hover:bg-tertiary-container group-hover:text-on-tertiary transition-all">
+<span class="material-symbols-outlined text-[24px]">dashboard_customize</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-tertiary transition-colors">Web Applications</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              High-throughput interactive web platforms, multi-tenant SaaS interfaces, and real-time collaborative command dashboards.
+            </p>
+<ul class="flex flex-wrap gap-1.5 pt-2">
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">React SPA</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">WebSockets</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">GraphQL</li>
+</ul>
+</div>
+<div class="pt-space-md">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-tertiary group-hover:text-primary" href="#">
+<span>Explore Capability</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative rounded-2xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-primary/50 backdrop-blur-md p-space-lg flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(118,43,238,0.2)]">
+<div class="flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[24px]">smartphone</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">Mobile App Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Fluid Android &amp; cross-platform business applications designed for operational field teams and customer mobility touchpoints.
+            </p>
+<ul class="flex flex-wrap gap-1.5 pt-2">
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">React Native</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Flutter</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Offline First</li>
+</ul>
+</div>
+<div class="pt-space-md">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-primary group-hover:text-secondary" href="#">
+<span>Explore Capability</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group relative rounded-2xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-secondary/50 backdrop-blur-md p-space-lg flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(133,4,227,0.2)]">
+<div class="flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/20 border border-secondary/30 flex items-center justify-center text-secondary group-hover:bg-secondary-container group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined text-[24px]">lan</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-secondary transition-colors">Business Management Systems</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Integrated order processing, inventory synchronization, financial reporting modules, and multi-channel fulfillment backbones.
+            </p>
+<ul class="flex flex-wrap gap-1.5 pt-2">
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">OMS</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Automated Invoicing</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">ERP Connector</li>
+</ul>
+</div>
+<div class="pt-space-md">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-secondary group-hover:text-primary" href="#">
+<span>Explore Capability</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group relative rounded-2xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-tertiary/50 backdrop-blur-md p-space-lg flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(241,175,255,0.15)]">
+<div class="flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 border border-tertiary/30 flex items-center justify-center text-tertiary group-hover:bg-tertiary-container group-hover:text-on-tertiary transition-all">
+<span class="material-symbols-outlined text-[24px]">neurology</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-tertiary transition-colors">AI &amp; Technology Integration</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Embedded LLM logic pipelines, vector embeddings, document parsing automation, and contextual predictive data insights.
+            </p>
+<ul class="flex flex-wrap gap-1.5 pt-2">
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Vector DBs</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">RAG Pipelines</li>
+<li class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container text-on-surface-variant">Automated OCR</li>
+</ul>
+</div>
+<div class="pt-space-md">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-tertiary group-hover:text-primary" href="#">
+<span>Explore Capability</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. WHY CHOOSE LAKNEXUS -->
+<section class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl bg-surface-container-low/40 relative">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-xl">
+<div class="text-center max-w-2xl mx-auto flex flex-col items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-widest">THE LAKNEXUS ADVANTAGE</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+          More Than Development. We Build Solutions.
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          We don't merely write lines of code; we analyze operational models and craft software assets that create concrete commercial momentum.
+        </p>
+</div>
+<!-- 5 Value Pillars Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-xs relative overflow-hidden">
+<div class="text-primary font-code text-headline-sm font-bold opacity-30 absolute top-2 right-3">01</div>
+<span class="material-symbols-outlined text-primary text-[28px]">troubleshoot</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Deep Analysis</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Comprehensive diagnosis of your genuine business bottlenecks before a single line is written.</p>
+</div>
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-xs relative overflow-hidden">
+<div class="text-secondary font-code text-headline-sm font-bold opacity-30 absolute top-2 right-3">02</div>
+<span class="material-symbols-outlined text-secondary text-[28px]">art_track</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Purposeful UI/UX</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Clean, human-centered interaction architecture that reduces staff training time and error rates.</p>
+</div>
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-xs relative overflow-hidden">
+<div class="text-tertiary font-code text-headline-sm font-bold opacity-30 absolute top-2 right-3">03</div>
+<span class="material-symbols-outlined text-tertiary text-[28px]">precision_manufacturing</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Modern Engine</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engineered on contemporary distributed standards that stay secure and future-proof.</p>
+</div>
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-xs relative overflow-hidden">
+<div class="text-primary font-code text-headline-sm font-bold opacity-30 absolute top-2 right-3">04</div>
+<span class="material-symbols-outlined text-primary text-[28px]">expand</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Infinite Scaling</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Architectures constructed to absorb massive traffic surges without latency spikes.</p>
+</div>
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-xs relative overflow-hidden">
+<div class="text-secondary font-code text-headline-sm font-bold opacity-30 absolute top-2 right-3">05</div>
+<span class="material-symbols-outlined text-secondary text-[28px]">cycle</span>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Continuous Care</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Proactive monitoring, telemetry audits, and continuous iterative performance improvements.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. DEVELOPMENT PROCESS (Connected 6-Step Visual Timeline) -->
+<section class="w-full py-space-2xl px-margin-mobile md:px-margin-tablet lg:px-margin relative">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-xl">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest">SYSTEMATIC DELIVERY</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+          Our Development Pipeline.
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+          A disciplined, zero-ambiguity execution framework that transforms concept into production software.
+        </p>
+</div>
+<!-- Connected Step Cards with Line -->
+<div class="relative">
+<!-- Horizontal connector line for large screens -->
+<div class="hidden lg:block absolute top-10 left-12 right-12 h-[2px] bg-gradient-to-r from-primary via-secondary to-tertiary opacity-30 -z-0"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-space-md z-10 relative">
+<!-- Step 01 -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 hover:border-primary/40 transition-colors">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary font-code font-bold flex items-center justify-center text-[14px] shadow-[0_0_12px_rgba(118,43,238,0.5)]">
+              01
+            </div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Discovery</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Requirements elicitation, constraint analysis, and project scope definition.</p>
+</div>
+<!-- Step 02 -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 hover:border-primary/40 transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-secondary border border-secondary/40 font-code font-bold flex items-center justify-center text-[14px]">
+              02
+            </div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Strategy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Technical architecture blueprint, cloud stack selection, and timeline roadmap.</p>
+</div>
+<!-- Step 03 -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 hover:border-secondary/40 transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-tertiary border border-tertiary/40 font-code font-bold flex items-center justify-center text-[14px]">
+              03
+            </div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">UI/UX Design</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Interactive wireframing, high-fidelity design systems, and rapid prototyping.</p>
+</div>
+<!-- Step 04 -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 hover:border-secondary/40 transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary border border-primary/40 font-code font-bold flex items-center justify-center text-[14px]">
+              04
+            </div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Development</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Clean code implementation, API fabrication, modular database integration.</p>
+</div>
+<!-- Step 05 -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 hover:border-tertiary/40 transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-secondary border border-secondary/40 font-code font-bold flex items-center justify-center text-[14px]">
+              05
+            </div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Testing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automated test suites, penetration checks, load tests, and production rollout.</p>
+</div>
+<!-- Step 06 -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 hover:border-tertiary/40 transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-tertiary border border-tertiary/40 font-code font-bold flex items-center justify-center text-[14px]">
+              06
+            </div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Support</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ongoing telemetry, proactive patches, continuous feature improvements.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. FEATURED PROJECTS SECTION -->
+<section class="w-full py-space-2xl px-margin-mobile md:px-margin-tablet lg:px-margin bg-surface-container-lowest border-t border-outline-variant/20" id="projects-showcase">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-xl">
+<!-- Section Top -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest">SHOWCASE &amp; PORTFOLIO</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+            Engineered For Impact.
+          </h2>
+</div>
+<!-- Filter Tags -->
+<div class="flex flex-wrap items-center gap-space-xs p-1 rounded-xl bg-surface-container border border-outline-variant/20">
+<button class="px-space-md py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary">All Projects</button>
+<button class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Web Apps</button>
+<button class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Enterprise SaaS</button>
+<button class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Mobile</button>
+<button class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">AI Systems</button>
+</div>
+</div>
+<!-- 3 Showcase Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Project 1 -->
+<div class="group rounded-2xl bg-surface-container border border-outline-variant/20 hover:border-primary/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+<div class="relative h-60 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic software analytics interface dashboard mockup displayed on modern glass computer screen with glowing violet data graphs, revenue tables, dark theme aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeRLhuzo-1AI3kfsG7Y2OoENXobd7CJ9p8FVE78i570fiQ9KH62dCcL-W6Zct6Ixr5pNFys1Q9uMBlUPhila2QP1GtobVuc2QoD2Ydz3ckgj6EodegU7u2tePL0wV3i21IZEEGpw4Smoy9y3PjV1EOEymLbY1xllYE3WrzIUKubjWfQbxaCD0Zn70TYEi9z0HLTrNxEVy8haNaZ5-M2Q_LViTrABDRgSvW1zd2_nI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-3 right-3 px-space-sm py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/30 text-on-surface font-code text-[11px]">
+              Enterprise SaaS
+            </div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">AuraOps Cloud Infrastructure</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Centralized telemetry and automated multi-cloud deployment console engineered for high-concurrency DevOps teams.
+              </p>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container-low text-primary">React 18</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container-low text-primary">Golang</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container-low text-primary">Kubernetes</span>
+</div>
+</div>
+<div class="pt-space-sm border-t border-outline-variant/15 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Case Study Sample</span>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-secondary" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group rounded-2xl bg-surface-container border border-outline-variant/20 hover:border-secondary/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+<div class="relative h-60 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Logistics fleet tracker mobile application UI mockup on smartphone resting beside dark illuminated keyboard, purple GPS route pins, dark tech theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjo0EdZkkzvFnxrJhMmrLVf_YWiljVUL9pAZgy0ODxSYlzdYtbdSrm-0FYOmaRXWmlNPHovUmsNKJUiGFHtmM-3xVY7Ee50hS-fJAvGapu6GUqYJCFgzfv8X6_Apf_fCoeu8BrL1E6LqbGHc9eBK-FCFMa4lrtAQIOzQPV4Jkv9vvbofjP18JIIlqqRZFgtB1x4IyjYBlZ3dXScbctmRcBaz3AcOJG2fzK4eNed8g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-3 right-3 px-space-sm py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/30 text-on-surface font-code text-[11px]">
+              Mobile Logistics
+            </div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">PulseTrack Fleet Logistics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Real-time route optimization and IoT inventory scanner application deployed across nationwide freight vehicles.
+              </p>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container-low text-secondary">React Native</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container-low text-secondary">PostgreSQL</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container-low text-secondary">MQTT</span>
+</div>
+</div>
+<div class="pt-space-sm border-t border-outline-variant/15 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Case Study Sample</span>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary hover:text-primary" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="group rounded-2xl bg-surface-container border border-outline-variant/20 hover:border-tertiary/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+<div class="relative h-60 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="AI document intelligence interface screen with neural vector graphs, text parsing highlighter in violet glow, clean dark glass UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaXz82nJHf1tfZca1OP_Bh8UNzL6Bp_wXmhszK2I-LSGPwcDLUe7a3FL_lO6VlhlYThPY_4rhxTyPCakBgaOAR_V5gv3t0T9Jnyub7yEh5xpeEy4pdOFmrJwyuYSdueiSPl347Ap7dVgBoURMr00McAKLRAMxqAS5zOR0o_EEXvHN39dsm-XXx0yXV6lnrtNF05nDpd0xrkVUS2IW59ak26xrUEUKqgOQd6u-XH6E"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-3 right-3 px-space-sm py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/30 text-on-surface font-code text-[11px]">
+              AI Neural Tool
+            </div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">CognitiveDoc Synthesis</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Contextual AI parser parsing legal and technical agreements into structured operational JSON payloads in sub-second cycles.
+              </p>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container-low text-tertiary">Python FastAPI</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container-low text-tertiary">Weaviate</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-code bg-surface-container-low text-tertiary">Next.js 14</span>
+</div>
+</div>
+<div class="pt-space-sm border-t border-outline-variant/15 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Case Study Sample</span>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-tertiary hover:text-primary" href="#">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. DIGITAL PRODUCTS & SOLUTIONS SHOWCASE -->
+<section class="w-full py-space-2xl px-margin-mobile md:px-margin-tablet lg:px-margin bg-surface-container-low/50 relative">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-xl">
+<div class="flex flex-col gap-space-xs text-center items-center max-w-2xl mx-auto">
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-bold tracking-widest">PROPRIETARY IP &amp; PRODUCTS</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+          LakNexus Product Suite.
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Independent software products developed by our lab to automate workflows, document processing, and e-commerce orders.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Solution 1: LakNexus SmartOMS -->
+<div class="p-space-lg rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col justify-between gap-space-md relative overflow-hidden group hover:border-primary/40 transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<span class="px-space-sm py-0.5 rounded-full font-label-sm text-[10px] bg-secondary-container/20 text-secondary border border-secondary/30 uppercase tracking-wider">Development Concept</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-bold">LakNexus SmartOMS</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Centralized multichannel order management built specifically for independent digital sellers, fast-moving SMEs, and omnichannel brands.
+            </p>
+<div class="mt-2 space-y-2">
+<div class="flex items-center gap-2 text-[13px] text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Automatic SKU synchronization</span>
+</div>
+<div class="flex items-center gap-2 text-[13px] text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Dispatch routing &amp; live carrier rates</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-code text-code text-outline">v0.9-alpha</span>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Learn More →</a>
+</div>
+</div>
+<!-- Solution 2: NexiPDF -->
+<div class="p-space-lg rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col justify-between gap-space-md relative overflow-hidden group hover:border-secondary/40 transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+</div>
+<span class="px-space-sm py-0.5 rounded-full font-label-sm text-[10px] bg-[#00FFA3]/15 text-[#00FFA3] border border-[#00FFA3]/30 uppercase tracking-wider">Beta Release</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-bold">NexiPDF Engine</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              High-speed rasterization, document batching, and automated PDF modification engine executing securely inside sandboxed environments.
+            </p>
+<div class="mt-2 space-y-2">
+<div class="flex items-center gap-2 text-[13px] text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Sub-15ms parsing latency</span>
+</div>
+<div class="flex items-center gap-2 text-[13px] text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Programmatic watermark &amp; digital seal</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-code text-code text-outline">v1.2-beta</span>
+<a class="font-label-md text-label-md text-secondary hover:underline" href="#">Try Preview →</a>
+</div>
+</div>
+<!-- Solution 3: NexiInvoice -->
+<div class="p-space-lg rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col justify-between gap-space-md relative overflow-hidden group hover:border-tertiary/40 transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</div>
+<span class="px-space-sm py-0.5 rounded-full font-label-sm text-[10px] bg-outline-variant/30 text-on-surface-variant uppercase tracking-wider">Concept</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-bold">NexiInvoice</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Autonomous recurring invoice engine with smart overdue reconciliation, tax calculation matrices, and automated payment links.
+            </p>
+<div class="mt-2 space-y-2">
+<div class="flex items-center gap-2 text-[13px] text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span>Stripe &amp; banking API sync</span>
+</div>
+<div class="flex items-center gap-2 text-[13px] text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span>Localized multi-currency support</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-code text-code text-outline">Roadmap 2025</span>
+<a class="font-label-md text-label-md text-tertiary hover:underline" href="#">Read Spec →</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. TECHNOLOGY & INNOVATION ECOSYSTEM -->
+<section class="w-full py-space-2xl px-margin-mobile md:px-margin-tablet lg:px-margin border-t border-outline-variant/15">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest">TECHNICAL STACK</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+            Our Engineering Ecosystem.
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Proven frameworks and enterprise tooling selected for developer velocity, security isolation, and massive horizontal scaling.
+        </p>
+</div>
+<!-- Categories Matrix Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Frontend -->
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-sm">
+<span class="font-title-md text-title-md text-primary font-bold">01 / Frontend</span>
+<div class="flex flex-col gap-2 font-code text-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between hover:text-on-surface"><span>Next.js 14 / SSR</span><span class="text-outline text-[11px]">Primary</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>React 18</span><span class="text-outline text-[11px]">Core</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>TypeScript</span><span class="text-outline text-[11px]">Strict</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Tailwind CSS</span><span class="text-outline text-[11px]">Tokenized</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Vue.js 3</span><span class="text-outline text-[11px]">Modular</span></div>
+</div>
+</div>
+<!-- Backend -->
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-sm">
+<span class="font-title-md text-title-md text-secondary font-bold">02 / Backend</span>
+<div class="flex flex-col gap-2 font-code text-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between hover:text-on-surface"><span>Node.js / Express</span><span class="text-outline text-[11px]">Async</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Golang</span><span class="text-outline text-[11px]">Ultra-Fast</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Python FastAPI</span><span class="text-outline text-[11px]">AI Micro</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>REST &amp; GraphQL</span><span class="text-outline text-[11px]">Protocols</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>gRPC</span><span class="text-outline text-[11px]">Inter-RPC</span></div>
+</div>
+</div>
+<!-- Database -->
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-sm">
+<span class="font-title-md text-title-md text-tertiary font-bold">03 / Data Layer</span>
+<div class="flex flex-col gap-2 font-code text-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between hover:text-on-surface"><span>PostgreSQL</span><span class="text-outline text-[11px]">ACID</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Redis Cache</span><span class="text-outline text-[11px]">In-Memory</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>MongoDB</span><span class="text-outline text-[11px]">JSON/Doc</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Prisma ORM</span><span class="text-outline text-[11px]">Type-Safe</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Weaviate / Vector</span><span class="text-outline text-[11px]">Embeds</span></div>
+</div>
+</div>
+<!-- Infrastructure -->
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-sm">
+<span class="font-title-md text-title-md text-primary font-bold">04 / DevOps &amp; Cloud</span>
+<div class="flex flex-col gap-2 font-code text-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between hover:text-on-surface"><span>AWS / GCP</span><span class="text-outline text-[11px]">Multi-Zone</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Docker / K8s</span><span class="text-outline text-[11px]">Containers</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Cloudflare Edge</span><span class="text-outline text-[11px]">WAF &amp; CDN</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>GitHub Actions</span><span class="text-outline text-[11px]">CI/CD</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Terraform</span><span class="text-outline text-[11px]">IaC</span></div>
+</div>
+</div>
+<!-- Automation & AI -->
+<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/20 flex flex-col gap-space-sm">
+<span class="font-title-md text-title-md text-secondary font-bold">05 / AI &amp; Tooling</span>
+<div class="flex flex-col gap-2 font-code text-body-sm text-on-surface-variant">
+<div class="flex items-center justify-between hover:text-on-surface"><span>OpenAI / Anthropic</span><span class="text-outline text-[11px]">LLM APIs</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>LangChain</span><span class="text-outline text-[11px]">Orchestr</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Stripe Billing</span><span class="text-outline text-[11px]">Payments</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Jest / Playwright</span><span class="text-outline text-[11px]">QA Test</span></div>
+<div class="flex items-center justify-between hover:text-on-surface"><span>Postman / Swagger</span><span class="text-outline text-[11px]">API Spec</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. PREMIUM FINAL CALL TO ACTION -->
+<section class="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl">
+<div class="max-w-[1440px] mx-auto relative rounded-3xl overflow-hidden bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-low border border-outline-variant/30 p-space-xl lg:p-space-2xl shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
+<!-- Glow Refraction Behind CTA -->
+<div class="absolute -top-32 -right-32 w-[500px] h-[500px] bg-secondary-container/20 rounded-full blur-[90px] pointer-events-none"></div>
+<div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] bg-primary-container/20 rounded-full blur-[90px] pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl flex flex-col gap-space-md">
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container-lowest/80 border border-outline-variant/30 w-fit backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-[#00FFA3] animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Currently Accepting Select Client Projects</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-[3.5rem] text-on-surface font-bold tracking-tight leading-tight">
+          Have an Idea? Let’s Build Something <span class="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">Extraordinary.</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+          Tell us about your technical goals, bottlenecks, or product vision. Let's discuss how LakNexus can design and engineer your scalable digital future.
+        </p>
+<!-- CTA Buttons -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-sm">
+<a class="relative inline-flex items-center justify-center gap-space-xs h-[48px] px-space-xl rounded-lg font-label-md text-label-md text-on-primary bg-gradient-to-r from-primary-container via-secondary-container to-tertiary-container hover:brightness-110 shadow-[0_0_25px_rgba(118,43,238,0.5)] transition-all" href="#">
+<span>Start a Project</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</a>
+<a class="inline-flex items-center justify-center gap-space-xs h-[48px] px-space-lg rounded-lg font-label-md text-label-md text-on-surface bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 backdrop-blur-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Schedule Architecture Call</span>
+</a>
+</div>
+<div class="pt-space-md flex flex-wrap items-center gap-space-lg font-code text-body-sm text-outline border-t border-outline-variant/15 mt-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span>NDA Protected Consultations</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">bolt</span>
+<span>24-Hour Scoping Turnaround</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="relative z-10 w-full bg-surface-container-lowest border-t border-primary/15 mt-space-2xl"><div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin py-space-2xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><img alt="LakNexus Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDp8k0DznxZ5gXpK-l4N-cAuRy8tw4W1churhiUSFQdnmDIvAn0x8BogkLDadbAAyuOqCn6579ZV5m-VyqMLR1uxrdvwFtpEZGHD-6K8i4yDps_H920PW2iFSN7eS899qsuAGGkssrJZLkh7jA-5ykZW6rC_Axh1Qvao744Ivd7nhCTaKMRhVyuj3v3bEYzOQKcqDuAkLipCU46YJL5iJMlnbcfe-AEgg4jq5EgVJcb"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">LakNexus</span></div><p class="font-label-md text-label-md text-secondary tracking-wide uppercase">Where Technology Meets Innovation</p><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">Transforming ideas and business challenges into powerful digital software systems.</p><div class="flex items-center gap-space-sm pt-space-xs"><a aria-label="GitHub" class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors border border-outline-variant/30" href="#"><span class="material-symbols-outlined text-[18px]">terminal</span></a><a aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors border border-outline-variant/30" href="#"><span class="material-symbols-outlined text-[18px]">work</span></a><a aria-label="Twitter" class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors border border-outline-variant/30" href="#"><span class="material-symbols-outlined text-[18px]">tag</span></a><a aria-label="Discord" class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors border border-outline-variant/30" href="#"><span class="material-symbols-outlined text-[18px]">forum</span></a></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><h4 class="font-title-md text-title-md text-on-surface font-semibold">Navigation</h4><nav class="flex flex-col gap-space-xs" data-active-classes="text-primary font-bold"><a aria-current="page" class="transition-colors text-primary font-bold" data-path="home" href="#">Home</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About Us</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="services" href="#">Services</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="solutions" href="#">Digital Products</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="projects" href="#">Case Studies</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></nav></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><h4 class="font-title-md text-title-md text-on-surface font-semibold">Services</h4><div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="services" href="#">Web Architecture</a><a class="hover:text-on-surface transition-colors" data-path="services" href="#">Custom Software</a><a class="hover:text-on-surface transition-colors" data-path="services" href="#">Enterprise SaaS</a><a class="hover:text-on-surface transition-colors" data-path="services" href="#">Mobile Apps</a><a class="hover:text-on-surface transition-colors" data-path="services" href="#">Business Systems</a><a class="hover:text-on-surface transition-colors" data-path="services" href="#">AI Integrations</a></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><h4 class="font-title-md text-title-md text-on-surface font-semibold">Solutions</h4><div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="solutions" href="#">LakNexus SmartOMS</a><a class="hover:text-on-surface transition-colors" data-path="solutions" href="#">NexiPDF</a><a class="hover:text-on-surface transition-colors" data-path="solutions" href="#">NexiInvoice</a></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><h4 class="font-title-md text-title-md text-on-surface font-semibold">Legal &amp; Status</h4><div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container border border-outline-variant/30 text-on-surface w-fit mb-space-xs"><span class="w-2 h-2 rounded-full bg-[#00FFA3] animate-pulse"></span><span class="font-label-sm text-label-sm">All Systems Operational</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="text-primary font-bold"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="terms-and-conditions" href="#">Terms &amp; Conditions</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="security" href="#">Security</a></nav></div></div><div class="mt-space-2xl pt-space-lg border-t border-outline-variant/20 flex flex-col md:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant"><p>© 2025 LakNexus Technologies. All rights reserved.</p><p class="font-code text-code text-outline">Built with precision software engineering.</p></div></div></footer></body></html>

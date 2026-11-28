@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authorized team member or signed-in user profile with RBAC role metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "editor", "viewer"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "createdAt", "updatedAt", "lastLoginAt"]
+    },
+    "AdminRegistryEntry": {
+      "title": "AdminRegistryEntry",
+      "description": "Trusted RBAC admin registry entry mapped by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "editor"] },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "addedBy", "createdAt", "updatedAt"]
+    },
+    "CmsPage": {
+      "title": "CmsPage",
+      "description": "Published or draft page configuration containing ordered sections and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "pageId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "version": { "type": "integer" },
+        "sections": { "type": "array" },
+        "seo": { "type": "object" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pageId", "title", "slug", "status", "version", "sections", "seo", "updatedBy", "updatedByName", "updatedAt"]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "Engineering case study or portfolio record showcased publicly and managed in Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "client": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Web Applications", "Enterprise Software", "Mobile", "AI & Automation", "Enterprise SaaS", "Logistics", "Fintech"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 8000 },
+        "challenge": { "type": "string", "maxLength": 3000 },
+        "architecture": { "type": "string", "maxLength": 3000 },
+        "techStack": { "type": "array" },
+        "metrics": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 900000 },
+        "liveUrl": { "type": "string", "maxLength": 500 },
+        "repoUrl": { "type": "string", "maxLength": 500 },
+        "version": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "featured": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "viewsCount": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "slug", "client", "category", "summary", "description", "challenge", "architecture", "techStack", "metrics", "imageUrl", "liveUrl", "repoUrl", "version", "status", "featured", "isSample", "viewsCount", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ServiceOffering": {
+      "title": "ServiceOffering",
+      "description": "LakNexus engineering service core displayed on Home and Services pages.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "categoryGroup": { "type": "string", "enum": ["Web Engineering", "Enterprise Software", "Mobile", "Cloud & AI"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "badge": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "techChips": { "type": "array" },
+        "highlights": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 900000 },
+        "previewType": { "type": "string", "enum": ["image", "telemetry_bar", "erp_panel"] },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "ctaHref": { "type": "string", "maxLength": 300 },
+        "footerMeta": { "type": "string", "maxLength": 120 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "categoryGroup", "title", "badge", "description", "techChips", "highlights", "imageUrl", "previewType", "ctaLabel", "ctaHref", "footerMeta", "isActive", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ProprietaryProduct": {
+      "title": "ProprietaryProduct",
+      "description": "LakNexus proprietary product or incubator tool showcased on Solutions page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 180 },
+        "badge": { "type": "string", "maxLength": 60 },
+        "statusCategory": { "type": "string", "enum": ["Live Platforms", "Beta Release", "In Development", "Concepts"] },
+        "version": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "features": { "type": "array" },
+        "techSpecs": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 900000 },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "ctaHref": { "type": "string", "maxLength": 300 },
+        "previewKind": { "type": "string", "enum": ["smartoms", "nexipdf", "nexiinvoice", "custom"] },
+        "isVisible": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "tagline", "badge", "statusCategory", "version", "summary", "description", "features", "techSpecs", "imageUrl", "ctaLabel", "ctaHref", "previewKind", "isVisible", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Inbound project discovery enquiry submitted via the Contact page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "workEmail": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "phoneWhatsapp": { "type": "string", "maxLength": 40 },
+        "company": { "type": "string", "maxLength": 160 },
+        "serviceRequired": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "budgetScope": { "type": "string", "enum": ["$3k – $5k", "$5k – $10k", "$10k – $25k", "$25k+"] },
+        "timeline": { "type": "string", "enum": ["Immediately", "1–2 Months", "3–6 Months", "Flexible"] },
+        "projectScope": { "type": "string", "minLength": 10, "maxLength": 6000 },
+        "attachmentId": { "type": "string", "maxLength": 128 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "attachmentSize": { "type": "integer" },
+        "consentAccepted": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["new", "in_review", "converted", "archived"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "workEmail", "phoneWhatsapp", "company", "serviceRequired", "budgetScope", "timeline", "projectScope", "attachmentId", "attachmentName", "attachmentSize", "consentAccepted", "status", "priority", "createdAt", "updatedAt"]
+    },
+    "EnquiryAttachment": {
+      "title": "EnquiryAttachment",
+      "description": "Isolated specification file attachment linked atomically to an enquiry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "enquiryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "sizeBytes": { "type": "integer" },
+        "dataUrl": { "type": "string", "minLength": 10, "maxLength": 950000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "enquiryId", "fileName", "mimeType", "sizeBytes", "dataUrl", "createdAt"]
+    },
+    "EnquiryNote": {
+      "title": "EnquiryNote",
+      "description": "Confidential internal team note attached to an inbound enquiry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "enquiryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "enquiryId", "authorUid", "authorName", "content", "createdAt"]
+    },
+    "SandboxRequest": {
+      "title": "SandboxRequest",
+      "description": "Developer sandbox access request submitted from the Solutions page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "workEmail": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "company": { "type": "string", "maxLength": 160 },
+        "targetProduct": { "type": "string", "enum": ["LakNexus SmartOMS", "NexiPDF Engine", "NexiInvoice"] },
+        "useCase": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "workEmail", "company", "targetProduct", "useCase", "status", "createdAt", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Protocol & Engagement FAQ entry displayed on Contact and managed by Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "numberLabel": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "question": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "answer": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "isVisible": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "numberLabel", "question", "answer", "category", "isVisible", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site navigation, contact channels, social links, branding, and SEO defaults.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "contactEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "solutionsEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "whatsappUrl": { "type": "string", "maxLength": 300 },
+        "consultationHours": { "type": "string", "maxLength": 120 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "twitterUrl": { "type": "string", "maxLength": 300 },
+        "discordUrl": { "type": "string", "maxLength": 300 },
+        "headerLinks": { "type": "array" },
+        "footerServices": { "type": "array" },
+        "footerSolutions": { "type": "array" },
+        "seoDefaults": { "type": "object" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "brandName", "tagline", "contactEmail", "solutionsEmail", "whatsappNumber", "whatsappUrl", "consultationHours", "githubUrl", "linkedinUrl", "twitterUrl", "discordUrl", "headerLinks", "footerServices", "footerSolutions", "seoDefaults", "updatedBy", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable admin audit trail recording CMS publishes, portfolio mutations, and CRM triage.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "actorEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetLabel": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorName", "actorEmail", "action", "targetType", "targetId", "targetLabel", "details", "createdAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Reusable admin-curated image or media reference for CMS sections and projects.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "url": { "type": "string", "minLength": 5, "maxLength": 950000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "sizeBytes": { "type": "integer" },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "url", "category", "mimeType", "sizeBytes", "uploadedBy", "createdAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Technical architecture article managed via the admin Blog view.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 180, "pattern": "^[a-z0-9\\-]+$" },
+        "excerpt": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 15000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "coverImage": { "type": "string", "maxLength": 900000 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "slug", "excerpt", "content", "category", "coverImage", "authorName", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User and team profiles with PII isolated to owner and verified admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRegistryEntry" },
+      "description": "Trusted admin role registry indexed by UID."
+    },
+    "/cms_pages/{pageId}": {
+      "schema": { "$ref": "#/entities/CmsPage" },
+      "description": "Publicly readable published CMS page configurations."
+    },
+    "/cms_drafts/{pageId}": {
+      "schema": { "$ref": "#/entities/CmsPage" },
+      "description": "Admin-only unpublished draft page configurations."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Portfolio case studies (published readable publicly; drafts/archived admin-only)."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceOffering" },
+      "description": "Service offerings (active readable publicly; inactive admin-only)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProprietaryProduct" },
+      "description": "LakNexus proprietary product suite items."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Inbound client discovery enquiries (public write-once create; admin-only read/triage)."
+    },
+    "/enquiry_attachments/{attachmentId}": {
+      "schema": { "$ref": "#/entities/EnquiryAttachment" },
+      "description": "Private specification attachment payloads tied atomically to enquiries."
+    },
+    "/enquiry_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/EnquiryNote" },
+      "description": "Admin-only internal CRM notes referencing enquiries."
+    },
+    "/sandbox_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/SandboxRequest" },
+      "description": "Developer sandbox access requests (public write-once create; admin-only review)."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Frequently asked questions displayed on Contact page."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site configuration; public doc readable by visitors, editable by admins."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Append-only admin audit logs."
+    },
+    "/media_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Admin-managed media gallery assets."
+    },
+    "/blog_posts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Engineering articles managed in the admin portal."
+    }
+  }
+}
