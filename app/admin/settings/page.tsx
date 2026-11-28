@@ -41,7 +41,7 @@ import {
   upsertFaqAdmin,
 } from '@/lib/firestore-data';
 import { faqInputSchema, ID_REGEX, slugify } from '@/lib/schemas';
-import { STITCH_IMAGES } from '@/lib/seed-data';
+import { OFFICIAL_WHATSAPP_NUMBER, OFFICIAL_WHATSAPP_URL, STITCH_IMAGES } from '@/lib/seed-data';
 import type {
   AdminRegistryEntry,
   BlogPost,
@@ -189,13 +189,12 @@ function SettingsWorkspaceInner() {
           tagline: settingsDraft.tagline.trim(),
           contactEmail: settingsDraft.contactEmail.trim(),
           solutionsEmail: settingsDraft.solutionsEmail.trim(),
-          whatsappNumber: settingsDraft.whatsappNumber.trim(),
-          whatsappUrl: settingsDraft.whatsappUrl.trim(),
+          whatsappNumber: settingsDraft.whatsappNumber.trim() || OFFICIAL_WHATSAPP_NUMBER,
+          whatsappUrl: settingsDraft.whatsappUrl.trim() || OFFICIAL_WHATSAPP_URL,
           consultationHours: settingsDraft.consultationHours.trim(),
-          githubUrl: settingsDraft.githubUrl.trim(),
-          linkedinUrl: settingsDraft.linkedinUrl.trim(),
-          twitterUrl: settingsDraft.twitterUrl.trim(),
-          discordUrl: settingsDraft.discordUrl.trim(),
+          facebookUrl: settingsDraft.facebookUrl.trim(),
+          instagramUrl: settingsDraft.instagramUrl.trim(),
+          tiktokUrl: settingsDraft.tiktokUrl.trim(),
           headerLinks: settingsDraft.headerLinks,
           footerServices: settingsDraft.footerServices,
           footerSolutions: settingsDraft.footerSolutions,
@@ -828,6 +827,7 @@ function SettingsWorkspaceInner() {
                       onChange={(e) =>
                         setSettingsDraft({ ...settingsDraft, whatsappNumber: e.target.value })
                       }
+                      placeholder={OFFICIAL_WHATSAPP_NUMBER}
                       className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface"
                     />
                   </label>
@@ -839,6 +839,7 @@ function SettingsWorkspaceInner() {
                       onChange={(e) =>
                         setSettingsDraft({ ...settingsDraft, whatsappUrl: e.target.value })
                       }
+                      placeholder={OFFICIAL_WHATSAPP_URL}
                       className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface"
                     />
                   </label>
@@ -854,36 +855,45 @@ function SettingsWorkspaceInner() {
                     />
                   </label>
                   <label className="space-y-1">
-                    <span className="text-on-surface-variant">GitHub URL</span>
+                    <span className="text-on-surface-variant">
+                      Facebook URL <span className="text-outline">(leave blank if pending)</span>
+                    </span>
                     <input
                       type="text"
-                      value={settingsDraft.githubUrl}
+                      value={settingsDraft.facebookUrl}
                       onChange={(e) =>
-                        setSettingsDraft({ ...settingsDraft, githubUrl: e.target.value })
+                        setSettingsDraft({ ...settingsDraft, facebookUrl: e.target.value })
                       }
-                      className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface"
+                      placeholder="Pending configuration (https://facebook.com/...)"
+                      className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface placeholder:text-outline"
                     />
                   </label>
                   <label className="space-y-1">
-                    <span className="text-on-surface-variant">LinkedIn URL</span>
+                    <span className="text-on-surface-variant">
+                      Instagram URL <span className="text-outline">(leave blank if pending)</span>
+                    </span>
                     <input
                       type="text"
-                      value={settingsDraft.linkedinUrl}
+                      value={settingsDraft.instagramUrl}
                       onChange={(e) =>
-                        setSettingsDraft({ ...settingsDraft, linkedinUrl: e.target.value })
+                        setSettingsDraft({ ...settingsDraft, instagramUrl: e.target.value })
                       }
-                      className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface"
+                      placeholder="Pending configuration (https://instagram.com/...)"
+                      className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface placeholder:text-outline"
                     />
                   </label>
                   <label className="space-y-1">
-                    <span className="text-on-surface-variant">Discord Invite URL</span>
+                    <span className="text-on-surface-variant">
+                      TikTok URL <span className="text-outline">(leave blank if pending)</span>
+                    </span>
                     <input
                       type="text"
-                      value={settingsDraft.discordUrl}
+                      value={settingsDraft.tiktokUrl}
                       onChange={(e) =>
-                        setSettingsDraft({ ...settingsDraft, discordUrl: e.target.value })
+                        setSettingsDraft({ ...settingsDraft, tiktokUrl: e.target.value })
                       }
-                      className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface"
+                      placeholder="Pending configuration (https://tiktok.com/@...)"
+                      className="w-full rounded-lg bg-surface-container border border-outline-variant/35 px-3 py-2 text-sm font-code text-on-surface placeholder:text-outline"
                     />
                   </label>
                 </div>

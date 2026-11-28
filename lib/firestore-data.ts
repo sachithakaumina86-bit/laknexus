@@ -23,6 +23,8 @@ import {
   DEFAULT_PROJECTS,
   DEFAULT_SERVICES,
   DEFAULT_SITE_SETTINGS,
+  OFFICIAL_WHATSAPP_NUMBER,
+  OFFICIAL_WHATSAPP_URL,
   normalizeStitchUrl,
 } from './seed-data';
 import type {
@@ -84,12 +86,54 @@ export async function recordActivityLog(params: {
   }
 }
 
+function isLegacyWhatsappValue(value: unknown): boolean {
+  if (typeof value !== 'string') return true;
+  const trimmed = value.trim();
+  if (!trimmed) return true;
+  return (
+    trimmed.includes('94770000000') ||
+    trimmed.includes('77 000 0000') ||
+    trimmed.includes('10000000000') ||
+    trimmed.includes('15550192834') ||
+    trimmed.includes('555')
+  );
+}
+
+export function normalizeSiteSettings(raw: unknown): SiteSettings {
+  const rec = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const rawWhatsappNumber = typeof rec.whatsappNumber === 'string' ? rec.whatsappNumber.trim() : '';
+  const rawWhatsappUrl = typeof rec.whatsappUrl === 'string' ? rec.whatsappUrl.trim() : '';
+
+  return {
+    id: typeof rec.id === 'string' && rec.id ? rec.id : 'public',
+    brandName: typeof rec.brandName === 'string' && rec.brandName ? rec.brandName : DEFAULT_SITE_SETTINGS.brandName,
+    tagline: typeof rec.tagline === 'string' ? rec.tagline : DEFAULT_SITE_SETTINGS.tagline,
+    contactEmail: typeof rec.contactEmail === 'string' && rec.contactEmail ? rec.contactEmail : DEFAULT_SITE_SETTINGS.contactEmail,
+    solutionsEmail: typeof rec.solutionsEmail === 'string' && rec.solutionsEmail ? rec.solutionsEmail : DEFAULT_SITE_SETTINGS.solutionsEmail,
+    whatsappNumber: isLegacyWhatsappValue(rawWhatsappNumber) ? OFFICIAL_WHATSAPP_NUMBER : rawWhatsappNumber,
+    whatsappUrl: isLegacyWhatsappValue(rawWhatsappUrl) ? OFFICIAL_WHATSAPP_URL : rawWhatsappUrl,
+    consultationHours: typeof rec.consultationHours === 'string' ? rec.consultationHours : DEFAULT_SITE_SETTINGS.consultationHours,
+    facebookUrl: typeof rec.facebookUrl === 'string' ? rec.facebookUrl.trim() : '',
+    instagramUrl: typeof rec.instagramUrl === 'string' ? rec.instagramUrl.trim() : '',
+    tiktokUrl: typeof rec.tiktokUrl === 'string' ? rec.tiktokUrl.trim() : '',
+    headerLinks: Array.isArray(rec.headerLinks) ? (rec.headerLinks as SiteSettings['headerLinks']) : DEFAULT_SITE_SETTINGS.headerLinks,
+    footerServices: Array.isArray(rec.footerServices) ? (rec.footerServices as SiteSettings['footerServices']) : DEFAULT_SITE_SETTINGS.footerServices,
+    footerSolutions: Array.isArray(rec.footerSolutions) ? (rec.footerSolutions as SiteSettings['footerSolutions']) : DEFAULT_SITE_SETTINGS.footerSolutions,
+    seoDefaults:
+      rec.seoDefaults && typeof rec.seoDefaults === 'object'
+        ? (rec.seoDefaults as SiteSettings['seoDefaults'])
+        : DEFAULT_SITE_SETTINGS.seoDefaults,
+    updatedBy: typeof rec.updatedBy === 'string' && rec.updatedBy ? rec.updatedBy : 'system',
+    updatedAt: rec.updatedAt,
+  };
+}
+
 export async function getPublishedSiteSettings(): Promise<SiteSettings> {
   const path = 'site_settings/public';
   try {
     const snap = await getDoc(doc(db, 'site_settings', 'public'));
     if (snap.exists()) {
-      return snap.data() as SiteSettings;
+      return normalizeSiteSettings(snap.data());
     }
     return DEFAULT_SITE_SETTINGS;
   } catch (error) {
@@ -103,21 +147,26 @@ export async function saveSiteSettings(
 ): Promise<void> {
   const path = 'site_settings/public';
   try {
-    const snap = await getDoc(doc(db, 'site_settings', 'public'));
-    if (snap.exists()) {
-      await updateDoc(doc(db, 'site_settings', 'public'), {
-        ...settings,
-        updatedBy: actor.uid,
-        updatedAt: serverTimestamp(),
-      });
-    } else {
-      await setDoc(doc(db, 'site_settings', 'public'), {
-        id: 'public',
-        ...settings,
-        updatedBy: actor.uid,
-        updatedAt: serverTimestamp(),
-      });
-    }
+    const payload = {
+      id: 'public',
+      brandName: settings.brandName,
+      tagline: settings.tagline,
+      contactEmail: settings.contactEmail,
+      solutionsEmail: settings.solutionsEmail,
+      whatsappNumber: settings.whatsappNumber.trim() || OFFICIAL_WHATSAPP_NUMBER,
+      whatsappUrl: settings.whatsappUrl.trim() || OFFICIAL_WHATSAPP_URL,
+      consultationHours: settings.consultationHours,
+      facebookUrl: settings.facebookUrl.trim(),
+      instagramUrl: settings.instagramUrl.trim(),
+      tiktokUrl: settings.tiktokUrl.trim(),
+      headerLinks: settings.headerLinks,
+      footerServices: settings.footerServices,
+      footerSolutions: settings.footerSolutions,
+      seoDefaults: settings.seoDefaults,
+      updatedBy: actor.uid,
+      updatedAt: serverTimestamp(),
+    };
+    await setDoc(doc(db, 'site_settings', 'public'), payload);
     await recordActivityLog({
       actorUid: actor.uid,
       actorName: actor.name,
@@ -1264,6 +1313,24 @@ export async function ensureInitialCmsSeed(actor: {
         updatedAt: serverTimestamp(),
       });
       mutations++;
+    } else {
+      const existingData = settingsSnap.data() as Record<string, unknown>;
+      const hasLegacyFields =
+        'githubUrl' in existingData ||
+        'linkedinUrl' in existingData ||
+        'twitterUrl' in existingData ||
+        'discordUrl' in existingData ||
+        isLegacyWhatsappValue(existingData.whatsappNumber) ||
+        isLegacyWhatsappValue(existingData.whatsappUrl);
+      if (hasLegacyFields) {
+        const normalized = normalizeSiteSettings(existingData);
+        batch.set(doc(db, 'site_settings', 'public'), {
+          ...normalized,
+          updatedBy: actor.uid,
+          updatedAt: serverTimestamp(),
+        });
+        mutations++;
+      }
     }
 
     if (!homeSnap.exists()) {

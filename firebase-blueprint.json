@@ -233,10 +233,9 @@
         "whatsappNumber": { "type": "string", "maxLength": 40 },
         "whatsappUrl": { "type": "string", "maxLength": 300 },
         "consultationHours": { "type": "string", "maxLength": 120 },
-        "githubUrl": { "type": "string", "maxLength": 300 },
-        "linkedinUrl": { "type": "string", "maxLength": 300 },
-        "twitterUrl": { "type": "string", "maxLength": 300 },
-        "discordUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
         "headerLinks": { "type": "array" },
         "footerServices": { "type": "array" },
         "footerSolutions": { "type": "array" },
@@ -244,7 +243,7 @@
         "updatedBy": { "type": "string", "maxLength": 128 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["id", "brandName", "tagline", "contactEmail", "solutionsEmail", "whatsappNumber", "whatsappUrl", "consultationHours", "githubUrl", "linkedinUrl", "twitterUrl", "discordUrl", "headerLinks", "footerServices", "footerSolutions", "seoDefaults", "updatedBy", "updatedAt"]
+      "required": ["id", "brandName", "tagline", "contactEmail", "solutionsEmail", "whatsappNumber", "whatsappUrl", "consultationHours", "facebookUrl", "instagramUrl", "tiktokUrl", "headerLinks", "footerServices", "footerSolutions", "seoDefaults", "updatedBy", "updatedAt"]
     },
     "ActivityLog": {
       "title": "ActivityLog",

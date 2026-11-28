@@ -259,10 +259,9 @@ export interface SiteSettings {
   whatsappNumber: string;
   whatsappUrl: string;
   consultationHours: string;
-  githubUrl: string;
-  linkedinUrl: string;
-  twitterUrl: string;
-  discordUrl: string;
+  facebookUrl: string;
+  instagramUrl: string;
+  tiktokUrl: string;
   headerLinks: NavLinkItem[];
   footerServices: NavLinkItem[];
   footerSolutions: NavLinkItem[];

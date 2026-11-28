@@ -72,19 +72,21 @@ export function normalizeStitchUrl(url: string): string {
   return CORRUPTED_STITCH_URLS[url] ?? url;
 }
 
+export const OFFICIAL_WHATSAPP_NUMBER = '0716992185';
+export const OFFICIAL_WHATSAPP_URL = 'https://wa.me/94716992185';
+
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   id: 'public',
   brandName: 'LakNexus',
   tagline: 'Transforming ideas and business challenges into powerful digital software systems.',
   contactEmail: 'contact@laknexus.com',
   solutionsEmail: 'solutions@laknexus.com',
-  whatsappNumber: '+94 77 000 0000',
-  whatsappUrl: 'https://wa.me/94770000000?text=Hello%20LakNexus%20Engineering%20Team%2C%20I%20would%20like%20to%20discuss%20a%20project.',
+  whatsappNumber: OFFICIAL_WHATSAPP_NUMBER,
+  whatsappUrl: OFFICIAL_WHATSAPP_URL,
   consultationHours: 'Mon – Fri • 9:00 AM – 6:00 PM UTC',
-  githubUrl: 'https://github.com/laknexus',
-  linkedinUrl: 'https://linkedin.com/company/laknexus',
-  twitterUrl: 'https://x.com/laknexus',
-  discordUrl: 'https://discord.com',
+  facebookUrl: '',
+  instagramUrl: '',
+  tiktokUrl: '',
   headerLinks: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },

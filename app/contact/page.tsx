@@ -8,14 +8,15 @@ import {
   AtSign,
   CheckCircle2,
   Clock,
-  Code2,
+  Facebook,
   FileCheck2,
   Globe,
+  Instagram,
   Lock,
   MessageCircle,
   MessageSquare,
+  Music2,
   Paperclip,
-  Share2,
   ShieldCheck,
   Trash2,
   UploadCloud,
@@ -37,7 +38,12 @@ import {
   inferCanonicalMimeType,
   TIMELINE_HORIZONS,
 } from '@/lib/schemas';
-import { DEFAULT_CMS_PAGES, DEFAULT_FAQS } from '@/lib/seed-data';
+import {
+  DEFAULT_CMS_PAGES,
+  DEFAULT_FAQS,
+  OFFICIAL_WHATSAPP_NUMBER,
+  OFFICIAL_WHATSAPP_URL,
+} from '@/lib/seed-data';
 import type { BudgetScope, CmsPageDocument, FaqItem, TimelineHorizon } from '@/lib/types';
 
 const SERVICE_OPTIONS = [
@@ -303,18 +309,23 @@ export default function ContactPage() {
                       Fast-Track Engineering Desk
                     </h3>
                     <p className="text-xs text-on-surface-variant mt-0.5">
-                      Direct peer-to-peer technical consultation
+                      Direct peer-to-peer consultation •{' '}
+                      <span className="font-code text-primary">
+                        {siteSettings.whatsappNumber || OFFICIAL_WHATSAPP_NUMBER}
+                      </span>
                     </p>
                   </div>
                 </div>
                 <a
-                  href={siteSettings.whatsappUrl}
+                  href={siteSettings.whatsappUrl || OFFICIAL_WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-semibold text-sm hover:opacity-95 transition-opacity"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Chat on WhatsApp</span>
+                  <span>
+                    Chat on WhatsApp ({siteSettings.whatsappNumber || OFFICIAL_WHATSAPP_NUMBER})
+                  </span>
                 </a>
               </div>
 
@@ -342,31 +353,60 @@ export default function ContactPage() {
               <div className="rounded-2xl bg-surface-container-low border border-outline-variant/25 p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="font-code text-[11px] uppercase tracking-wider text-outline">
-                    Developer &amp; Social Feeds
+                    Official Social Channels
                   </span>
                   <span className="font-code text-[11px] text-primary">CHANNELS</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {[
-                    { label: 'GitHub', sub: 'Open source repo', href: siteSettings.githubUrl, icon: <Code2 className="w-4 h-4 text-primary" /> },
-                    { label: 'LinkedIn', sub: 'Network updates', href: siteSettings.linkedinUrl, icon: <Globe className="w-4 h-4 text-primary" /> },
-                    { label: 'Twitter / X', sub: 'Tech dispatches', href: siteSettings.twitterUrl, icon: <Share2 className="w-4 h-4 text-primary" /> },
-                    { label: 'Discord', sub: 'Tech ecosystem', href: siteSettings.discordUrl, icon: <MessageSquare className="w-4 h-4 text-primary" /> },
-                  ].map((ch) => (
-                    <a
-                      key={ch.label}
-                      href={ch.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 p-3 flex items-start gap-2.5 transition-colors"
-                    >
-                      {ch.icon}
-                      <div>
-                        <p className="text-xs font-semibold text-on-surface">{ch.label}</p>
-                        <p className="text-[11px] text-outline">{ch.sub}</p>
+                    {
+                      label: 'Facebook',
+                      sub: 'Official page',
+                      href: siteSettings.facebookUrl,
+                      icon: <Facebook className="w-4 h-4 text-primary shrink-0" />,
+                    },
+                    {
+                      label: 'Instagram',
+                      sub: 'Studio updates',
+                      href: siteSettings.instagramUrl,
+                      icon: <Instagram className="w-4 h-4 text-primary shrink-0" />,
+                    },
+                    {
+                      label: 'TikTok',
+                      sub: 'Engineering reels',
+                      href: siteSettings.tiktokUrl,
+                      icon: <Music2 className="w-4 h-4 text-primary shrink-0" />,
+                    },
+                  ].map((ch) => {
+                    const isConfigured = Boolean(ch.href && /^https?:\/\//i.test(ch.href.trim()));
+                    return isConfigured ? (
+                      <a
+                        key={ch.label}
+                        href={ch.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 p-3 flex items-start gap-2.5 transition-colors"
+                      >
+                        {ch.icon}
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-on-surface">{ch.label}</p>
+                          <p className="text-[11px] text-outline truncate">{ch.sub}</p>
+                        </div>
+                      </a>
+                    ) : (
+                      <div
+                        key={ch.label}
+                        aria-label={`${ch.label} pending configuration`}
+                        className="rounded-xl bg-surface-container/60 border border-outline-variant/20 p-3 flex items-start gap-2.5"
+                      >
+                        {ch.icon}
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-on-surface">{ch.label}</p>
+                          <p className="text-[11px] text-outline truncate">Pending setup</p>
+                        </div>
                       </div>
-                    </a>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
@@ -491,7 +531,7 @@ export default function ContactPage() {
                             type="text"
                             value={phoneWhatsapp}
                             onChange={(e) => setPhoneWhatsapp(e.target.value)}
-                            placeholder="+1 (555) 019-2834"
+                            placeholder={OFFICIAL_WHATSAPP_NUMBER}
                             className="w-full rounded-xl bg-surface-container border border-outline-variant/35 px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary"
                           />
                         </label>

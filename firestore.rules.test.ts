@@ -31,7 +31,7 @@ export const DIRTY_DOZEN_CASES = [
       id: 'enq_shadow_test',
       fullName: 'Malicious User',
       workEmail: 'bad@example.com',
-      phoneWhatsapp: '+15550001111',
+      phoneWhatsapp: '0716992185',
       company: 'Evil Corp',
       serviceRequired: 'Web Engineering',
       budgetScope: '$5k – $10k',
